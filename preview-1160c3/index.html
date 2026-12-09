@@ -264,36 +264,131 @@
     <!-- ================= OFF THE CLOCK ================= -->
     <section id="personal" class="section">
       <div class="container">
-        <span class="label c-purple">When I close my laptop…</span>
-        <h2 class="section-title reveal"><span class="t-black">Off</span> <span class="t-hair">the clock.</span></h2>
+        <span class="label otc-eyebrow">About me</span>
+        <h2 class="section-title reveal"><span class="t-black">Off the clock,</span> <span class="t-hair">I’m still making things.</span></h2>
 
         <div class="otc">
           <aside class="otc-side">
             <img class="float" src="assets/illus/me-painting.webp" alt="Illustration of Batool painting at a little table next to a cake" decoding="async" />
             <p class="scribble-cap">A 2D animator in my former life.</p>
-            <p class="otc-bio">I live in Seattle with my husband and our kids. We love board games, hanging out, and a good episode of <em>The Office</em>. I’m usually juggling too many creative hobbies.</p>
+            <p class="otc-bio">I live in Seattle with my husband and our kids. We love board games, hanging out, and a good episode of <strong>The Office</strong>. I’m usually juggling too many creative hobbies.</p>
           </aside>
 
-          <div class="bento">
-            <article class="bento-card bento-card--big" data-zoom="assets/personal/urdu-books.jpg" data-caption="Handmade Urdu board books">
-              <img src="assets/personal/urdu-books.jpg" alt="Handmade illustrated Urdu board books" decoding="async" />
-              <div class="bento-body"><span class="label c-purple">Personal favourite</span><h4>Handmade Urdu board books</h4><p>I wrote two poems (in the shower, naturally), illustrated them and printed them as toddler-proof board books for my son.</p></div>
+          <div class="otc-stack">
+            <p class="otc-group-label">Things I make</p>
+
+            <!-- 1. Handmade Urdu board books (horizontal media-left split card) -->
+            <article class="make-card make-card--split reveal">
+              <div class="make-media-tilt" data-zoom="assets/personal/urdu-books.jpg" data-caption="Handmade Urdu board books">
+                <img src="assets/personal/urdu-books.jpg" alt="Handmade illustrated Urdu board books" decoding="async" />
+              </div>
+              <div class="make-body">
+                <span class="make-kicker">Author + Illustrator</span>
+                <h4>Handmade Urdu board books</h4>
+                <p>I wrote two poems (in the shower, naturally), illustrated them and printed them as toddler-proof board books for my son.</p>
+                <button type="button" class="make-pill" data-zoom="assets/personal/urdu-books.jpg" data-caption="Handmade Urdu board books">See closer ↗</button>
+              </div>
             </article>
-            <article class="bento-card" data-zoom="assets/personal/ig-18-cake.jpg" data-caption="Birthday cakes, by request">
-              <div class="bento-strip"><img src="assets/personal/ig-18-cake.jpg" alt="Birthday cake" decoding="async" /><img src="assets/personal/ig-17-cookies.jpg" alt="Cookies" decoding="async" /><img src="assets/personal/ig-19-babka.jpg" alt="Babka" decoding="async" /></div>
-              <div class="bento-body"><span class="label c-blue">Baker on demand</span><h4>Birthday cakes, by request</h4><p>My kids place their orders; I attempt them. Ambitious, always.</p></div>
+
+            <!-- 2. 2D animation (horizontal dual-thumbnail split card) -->
+            <article class="make-card make-card--split make-card--anim reveal">
+              <div class="anim-thumbs">
+                <a class="anim-thumb" href="https://vimeo.com/64461940" target="_blank" rel="noopener">
+                  <div class="anim-thumb-frame">
+                    <img src="assets/animation/board-to-death.jpg" alt="Board to Death student animated short" style="object-position: 62% center;" decoding="async" />
+                    <span class="anim-play" aria-hidden="true">▶</span>
+                  </div>
+                  <span class="anim-thumb-cap">Board to Death — student film ↗</span>
+                </a>
+                <a class="anim-thumb" href="https://vimeo.com/64461971" target="_blank" rel="noopener">
+                  <div class="anim-thumb-frame">
+                    <img src="assets/animation/leroy.jpg" alt="Leroy McPluckinheimer student animated short" style="object-position: 36% center;" decoding="async" />
+                    <span class="anim-play" aria-hidden="true">▶</span>
+                  </div>
+                  <span class="anim-thumb-cap">Leroy McPluckinheimer — student film ↗</span>
+                </a>
+              </div>
+              <div class="make-body">
+                <span class="make-kicker">Before UX</span>
+                <h4>2D animation</h4>
+                <p>I studied classical animation at Vancouver Film School, then worked as a 2D and Flash animator on TV shows and kids’ apps. Animation taught me to think in sequences and sweat the small transitions.</p>
+                <div class="make-links">
+                  <a href="https://vimeo.com/64204706" target="_blank" rel="noopener" class="make-link">Watch my old demo reel ↗</a>
+                  <button type="button" class="make-link make-link--muted" id="showAnim">All 5 shorts ↓</button>
+                </div>
+              </div>
             </article>
-            <article class="bento-card" data-zoom="assets/personal/ig-01-elephant-rattle.jpg" data-caption="Crochet friends">
-              <div class="bento-strip"><img src="assets/personal/ig-01-elephant-rattle.jpg" alt="Crocheted elephant rattle" decoding="async" /><img src="assets/personal/ig-09-crochet-rattle.jpg" alt="Crocheted rattle" decoding="async" /></div>
-              <div class="bento-body"><span class="label c-green">Yarn</span><h4>Crochet</h4><p>Mostly small, squishy creatures that rattle.</p></div>
+
+            <!-- 3. Baking (fanned photo stack card) -->
+            <article class="make-card make-card--fan reveal">
+              <div class="fan-row fan-row--3" aria-label="Baking photos">
+                <button type="button" class="fan-card" data-zoom="assets/personal/ig-18-cake.jpg" data-caption="Berry layer cake, made from scratch">
+                  <img src="assets/personal/ig-18-cake.jpg" alt="Homemade berry layer birthday cake" decoding="async" />
+                </button>
+                <button type="button" class="fan-card" data-zoom="assets/personal/ig-17-cookies.jpg" data-caption="Sacrificing me-time to make two stupidly labor-intensive cookies">
+                  <img src="assets/personal/ig-17-cookies.jpg" alt="Homemade chocolate dipped and caramel coconut cookies" decoding="async" />
+                </button>
+                <button type="button" class="fan-card" data-zoom="assets/personal/ig-19-babka.jpg" data-caption="Sometimes, the things I make are edible. Nutella babka!">
+                  <img src="assets/personal/ig-19-babka.jpg" alt="Freshly baked Nutella babka" decoding="async" />
+                </button>
+              </div>
+              <div class="make-body">
+                <span class="make-kicker">Baker on demand</span>
+                <h4>Birthday cakes, by request</h4>
+                <p>My kids place their orders; I attempt them. Ambitious, always — plus the occasional Nutella babka and labor-intensive cookies.</p>
+              </div>
             </article>
-            <article class="bento-card" data-zoom="assets/personal/ig-20-inktober-moon.jpg" data-caption="Doodles and illustration">
-              <div class="bento-strip"><img src="assets/personal/ig-20-inktober-moon.jpg" alt="Inktober moon illustration" decoding="async" /><img src="assets/personal/ig-07-fashion-illus.jpg" alt="Fashion illustration" decoding="async" /></div>
-              <div class="bento-body"><span class="label c-purple">Ink &amp; paint</span><h4>Doodles &amp; painting</h4><p>Very much an amateur, very much having fun.</p></div>
+
+            <!-- 4. Doodles & painting (5-photo fanned stack card) -->
+            <article class="make-card make-card--fan reveal">
+              <div class="fan-row fan-row--5" aria-label="Doodles and illustration photos">
+                <button type="button" class="fan-card" data-zoom="assets/personal/ig-20-inktober-moon.jpg" data-caption="Actual paper and ink for Inktober — prompt: &quot;Moon&quot;.">
+                  <img src="assets/personal/ig-20-inktober-moon.jpg" alt="Inktober moon ink illustration" decoding="async" />
+                </button>
+                <button type="button" class="fan-card" data-zoom="assets/personal/ig-07-fashion-illus.jpg" data-caption="An experiment in fashion illustration.">
+                  <img src="assets/personal/ig-07-fashion-illus.jpg" alt="Fashion illustration experiment" decoding="async" />
+                </button>
+                <button type="button" class="fan-card" data-zoom="assets/personal/firefly.jpg" data-caption="Firefly illustration.">
+                  <img src="assets/personal/firefly.jpg" alt="Firefly jar illustration" decoding="async" />
+                </button>
+                <button type="button" class="fan-card" data-zoom="assets/personal/ig-04-cat-farewell.jpg" data-caption="Of farewell cards for coworkers with cats.">
+                  <img src="assets/personal/ig-04-cat-farewell.jpg" alt="Cat farewell card illustration" decoding="async" />
+                </button>
+                <button type="button" class="fan-card" data-zoom="assets/personal/ig-13-walter-ballet.jpg" data-caption="Ballet. #ohwalter">
+                  <img src="assets/personal/ig-13-walter-ballet.jpg" alt="Walter ballet doodle" decoding="async" />
+                </button>
+              </div>
+              <div class="make-body">
+                <span class="make-kicker">Proud amateur</span>
+                <h4>Doodles &amp; painting</h4>
+                <p>Very much an amateur, very much having fun. Ink, Procreate, and whatever catches my eye.</p>
+              </div>
             </article>
-            <article class="bento-card bento-card--anim">
-              <div class="bento-body"><span class="label c-blue">Where it all started</span><h4>2D animation</h4><p>Short films, a demo reel and a few commercials from my animator days.</p>
-                <button type="button" class="btn btn-ghost" id="showAnim">Watch the shorts ▶</button></div>
+
+            <!-- 5. Crochet (5-photo fanned stack card) -->
+            <article class="make-card make-card--fan reveal">
+              <div class="fan-row fan-row--5" aria-label="Crochet photos">
+                <button type="button" class="fan-card" data-zoom="assets/personal/ig-01-elephant-rattle.jpg" data-caption="Crocheted elephant rattle">
+                  <img src="assets/personal/ig-01-elephant-rattle.jpg" alt="Crocheted grey elephant rattle" decoding="async" />
+                </button>
+                <button type="button" class="fan-card" data-zoom="assets/personal/ig-02-giraffe-rattle.jpg" data-caption="Obsessed with crocheting rattles these days. #amigurumi">
+                  <img src="assets/personal/ig-02-giraffe-rattle.jpg" alt="Crocheted giraffe rattle" decoding="async" />
+                </button>
+                <button type="button" class="fan-card" data-zoom="assets/personal/ig-08-mouse-bear.jpg" data-caption="A mouse or a bear? #crochet #amigurumirattle">
+                  <img src="assets/personal/ig-08-mouse-bear.jpg" alt="Crocheted mouse or bear rattle" decoding="async" />
+                </button>
+                <button type="button" class="fan-card" data-zoom="assets/personal/ig-06-rattle-alina.jpg" data-caption="Another one. #rattlesonrattles">
+                  <img src="assets/personal/ig-06-rattle-alina.jpg" alt="Crocheted baby rattle" decoding="async" />
+                </button>
+                <button type="button" class="fan-card" data-zoom="assets/personal/ig-09-crochet-rattle.jpg" data-caption="I’ve really started to love crocheting rattles #amigurumirattle">
+                  <img src="assets/personal/ig-09-crochet-rattle.jpg" alt="Crocheted creature rattle" decoding="async" />
+                </button>
+              </div>
+              <div class="make-body">
+                <span class="make-kicker">Yarn</span>
+                <h4>Crochet</h4>
+                <p>Mostly small, squishy creatures that rattle.</p>
+              </div>
             </article>
           </div>
         </div>
