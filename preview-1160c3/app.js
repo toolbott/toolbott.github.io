@@ -1,0 +1,392 @@
+// Interactive behaviors for Batool Husain's Portfolio
+
+(function () {
+  const data = window.PORTFOLIO_DATA;
+  if (!data) return;
+
+  // 1. Scroll progress bar
+  const progressBar = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    if (progressBar) progressBar.style.width = `${pct}%`;
+  }, { passive: true });
+
+  // 2. Mobile nav drawer
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // 3. Reveal on scroll
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+  );
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+  // 4. Interactive Android XR Form Factors Switcher
+  const xrTabsEl = document.getElementById('xrTabs');
+  const xrPanelEl = document.getElementById('xrPanel');
+  const tagColors = ['tag-blue', 'tag-green', 'tag-purple', 'tag-yellow'];
+
+  function renderXrFactor(factorId) {
+    const item = data.xrFormFactors.find((f) => f.id === factorId) || data.xrFormFactors[0];
+    if (!xrPanelEl || !item) return;
+
+    xrTabsEl.querySelectorAll('.xr-tab').forEach((btn) => {
+      btn.setAttribute('aria-selected', String(btn.dataset.id === item.id));
+    });
+
+    xrPanelEl.innerHTML = `
+      <div>
+        <h4>${item.title}</h4>
+        <p>${item.description}</p>
+      </div>
+      <div class="xr-panel-meta">
+        ${item.tags
+          .map((tag, i) => `<span class="tag-chip ${tagColors[i % tagColors.length]}">${tag}</span>`)
+          .join('')}
+      </div>
+    `;
+  }
+
+  if (xrTabsEl && xrPanelEl) {
+    xrTabsEl.innerHTML = data.xrFormFactors
+      .map(
+        (f, idx) =>
+          `<button type="button" class="xr-tab" role="tab" data-id="${f.id}" aria-selected="${idx === 0}">${f.label}</button>`
+      )
+      .join('');
+    xrTabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.xr-tab');
+      if (btn) renderXrFactor(btn.dataset.id);
+    });
+    renderXrFactor(data.xrFormFactors[0].id);
+  }
+
+  // 5. Earlier Case Studies Shelf (Filterable + Modal Reader)
+  const archiveGrid = document.getElementById('archiveGrid');
+  const caseFilterBar = document.getElementById('caseFilterBar');
+  let activeCaseFilter = 'All';
+
+  function renderCaseCards(filter) {
+    if (!archiveGrid) return;
+    const filtered =
+      filter === 'All'
+        ? data.caseStudies
+        : data.caseStudies.filter((c) => c.category === filter);
+
+    archiveGrid.innerHTML = filtered
+      .map(
+        (c) => `
+        <button type="button" class="case-card" data-case-id="${c.id}" aria-label="Read ${c.title} case study">
+          <div class="case-thumb">
+            <img src="${c.banner}" alt="${c.title}" decoding="async" />
+            <span class="case-company-pill">${c.company} · ${c.year}</span>
+          </div>
+          <div class="case-body">
+            <h3>${c.title}</h3>
+            <p>${c.summary}</p>
+            <span class="case-read-more">Read case study →</span>
+          </div>
+        </button>
+      `
+      )
+      .join('');
+  }
+
+  if (caseFilterBar) {
+    caseFilterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      activeCaseFilter = btn.dataset.filter;
+      caseFilterBar.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCaseCards(activeCaseFilter);
+    });
+  }
+  renderCaseCards('All');
+
+  // Case Study Modal Drawer
+  const modalBackdrop = document.getElementById('caseModal');
+  const modalTitleBar = document.getElementById('modalTitleBar');
+  const modalBody = document.getElementById('modalBody');
+  const modalClose = document.getElementById('modalClose');
+
+  function openCaseModal(caseId) {
+    const idx = data.caseStudies.findIndex((c) => c.id === caseId);
+    if (idx === -1 || !modalBackdrop) return;
+    const c = data.caseStudies[idx];
+    const nextCase = data.caseStudies[(idx + 1) % data.caseStudies.length];
+    const prevCase = data.caseStudies[(idx - 1 + data.caseStudies.length) % data.caseStudies.length];
+
+    modalTitleBar.innerHTML = `<span class="tag-chip tag-blue">${c.company} · ${c.year}</span>`;
+
+    const sectionsHtml = c.sections
+      .map((sec) => {
+        const paras = (sec.paragraphs || []).map((p) => `<p>${p}</p>`).join('');
+        const bullets = sec.bullets
+          ? `<ul class="bullet-clean">${sec.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`
+          : '';
+        let imgs = '';
+        if (sec.images && sec.images.length === 1) {
+          const im = sec.images[0];
+          imgs = `
+            <figure class="modal-figure">
+              <img src="${im.src}" alt="${im.caption}" data-zoom="${im.src}" data-caption="${im.caption}" decoding="async" />
+              <figcaption>${im.caption}</figcaption>
+            </figure>`;
+        } else if (sec.images && sec.images.length > 1) {
+          imgs = `
+            <div class="modal-figure-grid">
+              ${sec.images
+                .map(
+                  (im) => `
+                <figure class="modal-figure" style="margin:0">
+                  <img src="${im.src}" alt="${im.caption}" data-zoom="${im.src}" data-caption="${im.caption}" decoding="async" />
+                  <figcaption>${im.caption}</figcaption>
+                </figure>`
+                )
+                .join('')}
+            </div>`;
+        }
+        const video = sec.vimeo
+          ? `<div class="video-embed" style="margin-top:1.25rem;border-radius:14px;overflow:hidden;border:2px solid var(--ink)">
+               <iframe src="${sec.vimeo}" title="${c.title} prototype video" allow="fullscreen; picture-in-picture" allowfullscreen decoding="async"></iframe>
+             </div>`
+          : '';
+        return `<div class="modal-section"><h3>${sec.heading}</h3>${paras}${bullets}${imgs}${video}</div>`;
+      })
+      .join('');
+
+    modalBody.innerHTML = `
+      <img class="modal-hero-img" src="${c.banner}" alt="${c.title}" />
+      <div class="modal-content">
+        <h2>${c.title}</h2>
+        <p class="modal-subtitle">${c.subtitle}</p>
+        ${c.nda ? `<div class="nda-note"><strong>NDA Note:</strong> ${c.nda}</div>` : ''}
+        ${sectionsHtml}
+        <div class="modal-footer-nav">
+          <button type="button" class="btn btn-ghost" data-jump-case="${prevCase.id}">← ${prevCase.title}</button>
+          <button type="button" class="btn btn-primary" data-jump-case="${nextCase.id}">Next: ${nextCase.title} →</button>
+        </div>
+      </div>
+    `;
+
+    modalBackdrop.classList.add('open');
+    modalBackdrop.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCaseModal() {
+    if (!modalBackdrop) return;
+    modalBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if (archiveGrid) {
+    archiveGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.case-card');
+      if (card) openCaseModal(card.dataset.caseId);
+    });
+  }
+
+  if (modalBody) {
+    modalBody.addEventListener('click', (e) => {
+      const jump = e.target.closest('[data-jump-case]');
+      if (jump) {
+        openCaseModal(jump.dataset.jumpCase);
+        return;
+      }
+      const zoomImg = e.target.closest('[data-zoom]');
+      if (zoomImg) {
+        openLightbox(zoomImg.dataset.zoom, zoomImg.dataset.caption || '');
+      }
+    });
+  }
+
+  if (modalClose) modalClose.addEventListener('click', closeCaseModal);
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeCaseModal();
+    });
+  }
+
+  // 6. Personal Studio Wall & 2D Animation Switcher
+  const personalFilterBar = document.getElementById('personalFilterBar');
+  const personalGallery = document.getElementById('personalGallery');
+  const animationGrid = document.getElementById('animationGrid');
+
+  function renderPersonal(tab) {
+    if (!personalGallery || !animationGrid) return;
+    if (tab === '2D Animation') {
+      personalGallery.style.display = 'none';
+      animationGrid.style.display = 'grid';
+      if (!animationGrid.dataset.loaded) {
+        animationGrid.innerHTML = data.animations
+          .map(
+            (a) => `
+          <article class="anim-card">
+            <div class="video-embed">
+              <iframe src="${a.vimeo}" title="${a.title}" allow="fullscreen; picture-in-picture" allowfullscreen decoding="async"></iframe>
+            </div>
+            <div class="anim-body">
+              <span class="craft-cat">${a.meta}</span>
+              <h3>${a.title}</h3>
+              <p>${a.description}</p>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+        animationGrid.dataset.loaded = 'true';
+      }
+      return;
+    }
+
+    animationGrid.style.display = 'none';
+    personalGallery.style.display = 'block';
+    const items =
+      tab === 'All'
+        ? data.personalItems
+        : data.personalItems.filter((item) => item.category === tab);
+
+    personalGallery.innerHTML = items
+      .map(
+        (item) => `
+        <article class="craft-card" data-zoom="${item.src}" data-caption="${item.caption.replace(/"/g, '&quot;')}">
+          <img src="${item.src}" alt="${item.caption.replace(/"/g, '')}" decoding="async" />
+          <div class="craft-caption">
+            <span class="craft-cat">${item.category}</span>
+            <p>${item.caption}</p>
+          </div>
+        </article>
+      `
+      )
+      .join('');
+  }
+
+  if (personalFilterBar) {
+    personalFilterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      personalFilterBar.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPersonal(btn.dataset.filter);
+    });
+  }
+  renderPersonal('All');
+
+  // 7. Global Lightbox (Personal cards, Process diagram, Urdu books)
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+
+  function openLightbox(src, caption) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxCaption.textContent = caption || '';
+    lightbox.classList.add('open');
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('open');
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-zoom]');
+    if (trigger && !trigger.closest('#modalBody')) {
+      openLightbox(trigger.dataset.zoom, trigger.dataset.caption || '');
+    }
+  });
+
+  if (lightbox) {
+    lightbox.addEventListener('click', closeLightbox);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (lightbox && lightbox.classList.contains('open')) {
+        closeLightbox();
+      } else if (modalBackdrop && modalBackdrop.classList.contains('open')) {
+        closeCaseModal();
+      }
+    }
+  });
+})();
+
+// v3 — rotating intro line, swipe-card controls, "watch the shorts" shortcut
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Rotating "I empower ___ with tools that work."
+  const rot = document.getElementById('rotator');
+  const words = ['Android developers', 'XR builders', 'glasses-first apps', 'curious makers'];
+  if (rot && !reduce) {
+    let i = 0;
+    setInterval(() => {
+      rot.classList.add('out');
+      setTimeout(() => {
+        i = (i + 1) % words.length;
+        rot.textContent = words[i];
+        rot.classList.remove('out');
+      }, 250);
+    }, 2600);
+  }
+
+  // Swipe rows: arrow buttons + "01 / 05" counter
+  document.querySelectorAll('.swipe').forEach((row) => {
+    const cards = Array.from(row.children);
+    const counter = document.querySelector(`.swipe-count[data-for="${row.id}"]`);
+    const pad = (n) => String(n).padStart(2, '0');
+    const current = () => {
+      const left = row.scrollLeft;
+      let idx = 0;
+      cards.forEach((c, k) => { if (c.offsetLeft - row.offsetLeft <= left + 20) idx = k; });
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) idx = cards.length - 1;
+      return idx;
+    };
+    const update = () => { if (counter) counter.textContent = `${pad(current() + 1)} / ${pad(cards.length)}`; };
+    row.addEventListener('scroll', () => window.requestAnimationFrame(update), { passive: true });
+    update();
+    document.querySelectorAll(`.swipe-btn[data-swipe="${row.id}"]`).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = Math.max(0, Math.min(cards.length - 1, current() + Number(btn.dataset.dir)));
+        row.scrollTo({ left: cards[next].offsetLeft - row.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+  });
+
+  // "Watch the shorts" opens the gallery on the 2D Animation tab
+  const showAnim = document.getElementById('showAnim');
+  const allMakes = document.getElementById('allMakes');
+  if (showAnim && allMakes) {
+    showAnim.addEventListener('click', (e) => {
+      e.stopPropagation();
+      allMakes.open = true;
+      const tab = document.querySelector('#personalFilterBar .filter-btn[data-filter="2D Animation"]');
+      if (tab) tab.click();
+      allMakes.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+})();

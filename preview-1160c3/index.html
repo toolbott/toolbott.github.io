@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Batool Husain — UX Designer</title>
+  <meta name="description" content="Batool Husain — Lead UX Designer for Android XR Developer Experience &amp; Android Device Hub at Google. Former 2D animator, doodler, crocheter and cake baker in Seattle." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%237433ff'/%3E%3Ctext x='18' y='25' font-family='Arial' font-weight='900' font-size='18' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Batool Husain home">Batool <span>Husain</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#now">Now</a>
+        <a href="#before">Before</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#personal">Off the clock</a>
+      </nav>
+      <a href="#contact" class="nav-say-hi">Say hi ✦</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= INTRO ================= -->
+    <section class="intro">
+      <div class="container intro-grid">
+        <div class="intro-text">
+          <p class="label">Interaction designer · Google · Seattle</p>
+          <h1 class="intro-title"><span class="t-black">Hi, I’m <span class="c-purple">Batool.</span></span></h1>
+          <p class="intro-rotate">
+            <span class="t-hair">I empower</span><br />
+            <span class="rotator" id="rotator" aria-live="polite">Android developers</span><br />
+            <span class="t-hair">with tools that work.</span>
+          </p>
+          <p class="intro-body">
+            I lead design for <strong>Android XR Developer Experience</strong> — the tools people use to build
+            for headsets and glasses — and I’m now shaping <strong>Android Device Hub</strong>. I sketch everything
+            first. Before UX, I was a 2D animator.
+          </p>
+          <div class="intro-actions">
+            <a href="#now" class="btn btn-primary">Start the story ↓</a>
+            <a href="#before" class="btn btn-ghost">Browse all projects</a>
+          </div>
+        </div>
+        <div class="intro-art">
+          <img class="float" src="assets/illus/me-hero.webp" alt="Illustration of Batool sketching while sitting on a giant pencil" decoding="async" />
+          <span class="scribble s-1">sketch ✎</span>
+          <span class="scribble s-2">built ✦</span>
+          <span class="scribble s-3">launched ✓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ERA: NOW ================= -->
+    <section id="now" class="era">
+      <div class="container">
+        <h2 class="era-title reveal"><span class="t-hair">2023</span><span class="era-arrow" aria-hidden="true"></span><span class="t-black c-purple">now</span></h2>
+        <p class="era-sub reveal">Building the tools people use to build for Android — headsets, glasses and every device in between.</p>
+      </div>
+    </section>
+
+    <!-- 01 Android XR -->
+    <section class="chapter" id="project-xr">
+      <div class="container">
+        <div class="chapter-head reveal">
+          <h3 class="chapter-title"><span class="chapter-num c-blue">01</span> <span class="t-black">Android XR DevEx.</span> <span class="t-hair">Four devices, one Studio.</span></h3>
+          <dl class="chapter-meta">
+            <div><dt>Role</dt><dd>Lead UX designer</dd></div>
+            <div><dt>Scope</dt><dd>End-to-end developer journey</dd></div>
+            <div><dt>Status</dt><dd><span class="dot dot-green"></span>Launched</dd></div>
+          </dl>
+        </div>
+        <div class="chapter-intro reveal">
+          <p>
+            Building for XR means juggling headsets, glasses with and without displays, and glasses with no screen at
+            all. I look after the whole developer journey in Android Studio — from the first “New Project” to testing,
+            inspecting and previewing on every kind of device.
+          </p>
+          <img class="illus float-slow" src="assets/featured/android-xr.webp" alt="Illustration of Android Studio XR tooling across a headset and glasses"
+            data-zoom="assets/featured/android-xr.webp" data-caption="Android XR Developer Experience" decoding="async" />
+        </div>
+
+        <div class="swipe-wrap reveal">
+          <div class="swipe-bar">
+            <span class="label"><span class="swipe-count" data-for="xrSwipe">01 / 05</span> · Scroll or swipe sideways</span>
+            <span class="scribble-inline">psst — there’s more →</span>
+            <div class="swipe-btns">
+              <button type="button" class="swipe-btn" data-swipe="xrSwipe" data-dir="-1" aria-label="Previous">←</button>
+              <button type="button" class="swipe-btn" data-swipe="xrSwipe" data-dir="1" aria-label="Next">→</button>
+            </div>
+          </div>
+          <div class="swipe" id="xrSwipe">
+            <article class="swipe-card">
+              <span class="label c-blue">01 · Strategy</span>
+              <h4><span class="t-black">Map the whole journey</span> <span class="t-hair">before picking features.</span></h4>
+              <p>I created living CUJ map sites — always-updating maps of every critical developer journey — so product, engineering and design share one source of truth instead of a pile of slide decks.</p>
+              <span class="chip chip-green">In use</span>
+            </article>
+            <article class="swipe-card swipe-card--wide">
+              <span class="label c-blue">02 · Emulator</span>
+              <h4><span class="t-black">An emulator for</span> <span class="t-hair">every XR device.</span></h4>
+              <p>Developers can test on their computer, without hardware strapped to their face. I designed the Android Studio Emulator experience for each form factor:</p>
+              <div class="ff-grid">
+                <div class="ff"><b>XR headsets</b><span>Full immersion</span></div>
+                <div class="ff"><b>XR glasses</b><span>Tethered to a phone or PC</span></div>
+                <div class="ff"><b>Display glasses</b><span>A small heads-up display</span></div>
+                <div class="ff"><b>Audio glasses</b><span>No display at all</span></div>
+              </div>
+              <span class="chip chip-green">Shipped</span>
+            </article>
+            <article class="swipe-card">
+              <span class="label c-blue">03 · Debug</span>
+              <h4><span class="t-black">Inspect layouts</span> <span class="t-hair">in space.</span></h4>
+              <p>Bringing the familiar Layout Inspector into XR, so developers can see and debug how their UI sits around them.</p>
+              <span class="chip chip-green">Shipped</span>
+            </article>
+            <article class="swipe-card">
+              <span class="label c-blue">04 · Iterate</span>
+              <h4><span class="t-black">Previews</span> <span class="t-hair">that speak XR.</span></h4>
+              <p>Compose Previews for XR give fast visual feedback while you code — no need to run the app every time you nudge a pixel.</p>
+              <span class="chip chip-green">Shipped</span>
+            </article>
+            <article class="swipe-card">
+              <span class="label c-blue">05 · Onboarding</span>
+              <h4><span class="t-black">File → New →</span> <span class="t-hair">XR.</span></h4>
+              <p>New project templates for every XR form factor, so developers go from a blank screen to a working prototype in minutes.</p>
+              <span class="chip chip-green">Shipped</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Device Hub -->
+    <section class="chapter" id="project-device-hub">
+      <div class="container">
+        <div class="chapter-head reveal">
+          <h3 class="chapter-title"><span class="chapter-num c-green">02</span> <span class="t-black">Android Device Hub.</span> <span class="t-hair">Every device, one calm place.</span></h3>
+          <dl class="chapter-meta">
+            <div><dt>Role</dt><dd>UX designer</dd></div>
+            <div><dt>Scope</dt><dd>Device workflows in Android Studio</dd></div>
+            <div><dt>Status</dt><dd><span class="dot dot-green"></span>v1 launched · next version in progress</dd></div>
+          </dl>
+        </div>
+        <div class="chapter-intro chapter-intro--flip reveal">
+          <div>
+            <p>One place for developers to find, connect and manage the growing universe of Android devices — phones, tablets, watches, glasses and more.</p>
+            <div class="note">
+              <b>Still baking in the oven 🤫</b>
+              v1 is out in the world; the next chapter is under wraps. Happy to chat about my process!
+            </div>
+          </div>
+          <img class="illus float-slow" src="assets/featured/android-device-hub.webp" alt="Illustration of Android Device Hub connecting phones, tablets and wearables"
+            data-zoom="assets/featured/android-device-hub.webp" data-caption="Android Device Hub" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Media3 -->
+    <section class="chapter" id="project-media3">
+      <div class="container">
+        <div class="chapter-head reveal">
+          <h3 class="chapter-title"><span class="chapter-num c-purple">03</span> <span class="t-black">Media3 video APIs.</span> <span class="t-hair">When the code is the UI.</span></h3>
+          <dl class="chapter-meta">
+            <div><dt>Role</dt><dd>API &amp; developer UX design</dd></div>
+            <div><dt>Scope</dt><dd>Video trimming &amp; cropping</dd></div>
+            <div><dt>Status</dt><dd><span class="dot dot-yellow"></span>Coming up</dd></div>
+          </dl>
+        </div>
+        <div class="chapter-intro reveal">
+          <div>
+            <p>For developers, the API <em>is</em> the interface. I partnered with engineering on trimming and cropping APIs — intuitive mental models, clear naming and friendly defaults.</p>
+            <div class="note note--lav">
+              <b>Under wraps for now 🧩</b>
+              This one isn’t public yet, so the details stay secret a little longer.
+            </div>
+          </div>
+          <img class="illus float-slow" src="assets/featured/media3-api.webp" alt="Illustration of video trimming and cropping"
+            data-zoom="assets/featured/media3-api.webp" data-caption="Media3 video trimming &amp; cropping APIs" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Small calls -->
+    <section class="section small-calls">
+      <div class="container">
+        <span class="label">Also in this chapter</span>
+        <h2 class="section-title reveal"><span class="t-black">Small calls,</span> <span class="t-hair">real changes.</span></h2>
+        <div class="calls-grid reveal">
+          <article class="call"><span class="call-ico">🗺️</span><h4>Living maps over slide decks</h4><p>CUJ maps that update as the product changes, so nobody works from a stale picture.</p><span class="chip chip-green">In use</span></article>
+          <article class="call"><span class="call-ico">👓</span><h4>Glasses with no screen</h4><p>Designing emulator feedback for audio glasses meant making “no display” still feel testable.</p><span class="chip chip-green">Shipped</span></article>
+          <article class="call"><span class="call-ico">🧪</span><h4>Prototype first, debate later</h4><p>A quick interactive prototype settles a question faster than a long meeting ever could.</p><span class="chip chip-blue">Habit</span></article>
+          <article class="call"><span class="call-ico">✏️</span><h4>Pencil before pixels</h4><p>Every idea starts as a messy sketch on a post-it — corrections and all.</p><span class="chip chip-purple">Always</span></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ERA: BEFORE ================= -->
+    <section id="before" class="era">
+      <div class="container">
+        <h2 class="era-title reveal"><span class="t-hair">2016</span><span class="era-arrow" aria-hidden="true"></span><span class="t-black c-blue">2023</span></h2>
+        <p class="era-sub reveal">Tools for the people who plan, protect and build — at Google, SAP and WhiteHat Security. Tap any card to read the full story.</p>
+      </div>
+    </section>
+
+    <section id="archive" class="section section--tight">
+      <div class="container">
+        <div class="filter-bar reveal" id="caseFilterBar" role="group" aria-label="Filter case studies by company">
+          <button type="button" class="filter-btn active" data-filter="All">All (8)</button>
+          <button type="button" class="filter-btn" data-filter="Google">Google</button>
+          <button type="button" class="filter-btn" data-filter="SAP">SAP</button>
+          <button type="button" class="filter-btn" data-filter="WhiteHat Security">WhiteHat Security</button>
+          <button type="button" class="filter-btn" data-filter="General Assembly">General Assembly</button>
+        </div>
+        <div class="archive-grid reveal" id="archiveGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section id="process" class="section">
+      <div class="container process-grid">
+        <div class="reveal">
+          <span class="label">How I work</span>
+          <h2 class="section-title"><span class="t-black">Solve the right problem.</span> <span class="t-hair">Then build the right solution.</span></h2>
+          <p class="section-desc-left">Lots of listening, sketching before opening Figma, partnering early with engineering, testing with real people — and never getting too precious about a first draft.</p>
+        </div>
+        <div class="process-art reveal">
+          <img class="float-slow" src="assets/illus/me-process.webp" alt="Illustration of Batool walking from a tangled scribble along a winding path to a flag" decoding="async" />
+          <span class="scribble p-1">messy problem</span>
+          <span class="scribble p-2">the right solution ⚑</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT / TIMELINE ================= -->
+    <section id="about" class="section">
+      <div class="container">
+        <span class="label c-green">The journey so far</span>
+        <h2 class="section-title reveal"><span class="t-black">From flipbooks</span> <span class="t-hair">to flows.</span></h2>
+        <div class="tl-wrap reveal">
+          <ol class="tl">
+            <li><span class="tl-year">2010</span><b>BFA, Fine Arts</b><span>BNU</span></li>
+            <li><span class="tl-year">2013</span><b>Classical 2D animation</b><span>Vancouver Film School</span></li>
+            <li><span class="tl-year">2013–15</span><b>2D &amp; Flash animator</b><span>TV &amp; kids’ apps</span></li>
+            <li><span class="tl-year">2016</span><b>UX Design Immersive</b><span>General Assembly</span></li>
+            <li><span class="tl-year">2016–17</span><b>UX design specialist</b><span>SAP Innovation Center</span></li>
+            <li><span class="tl-year">2017–19</span><b>UX designer</b><span>WhiteHat Security</span></li>
+            <li><span class="tl-year">2019–23</span><b>UX designer, enterprise tools</b><span>Google</span></li>
+            <li class="tl-now"><span class="tl-year">2023–now</span><b>Lead UX, Android XR DevEx</b><span>Google</span></li>
+          </ol>
+        </div>
+        <p class="scribble-inline tl-hint">← drag along the line →</p>
+      </div>
+    </section>
+
+    <!-- ================= OFF THE CLOCK ================= -->
+    <section id="personal" class="section">
+      <div class="container">
+        <span class="label c-purple">When I close my laptop…</span>
+        <h2 class="section-title reveal"><span class="t-black">Off</span> <span class="t-hair">the clock.</span></h2>
+
+        <div class="otc">
+          <aside class="otc-side">
+            <img class="float" src="assets/illus/me-painting.webp" alt="Illustration of Batool painting at a little table next to a cake" decoding="async" />
+            <p class="scribble-cap">A 2D animator in my former life.</p>
+            <p class="otc-bio">I live in Seattle with my husband and our kids. We love board games, hanging out, and a good episode of <em>The Office</em>. I’m usually juggling too many creative hobbies.</p>
+          </aside>
+
+          <div class="bento">
+            <article class="bento-card bento-card--big" data-zoom="assets/personal/urdu-books.jpg" data-caption="Handmade Urdu board books">
+              <img src="assets/personal/urdu-books.jpg" alt="Handmade illustrated Urdu board books" decoding="async" />
+              <div class="bento-body"><span class="label c-purple">Personal favourite</span><h4>Handmade Urdu board books</h4><p>I wrote two poems (in the shower, naturally), illustrated them and printed them as toddler-proof board books for my son.</p></div>
+            </article>
+            <article class="bento-card" data-zoom="assets/personal/ig-18-cake.jpg" data-caption="Birthday cakes, by request">
+              <div class="bento-strip"><img src="assets/personal/ig-18-cake.jpg" alt="Birthday cake" decoding="async" /><img src="assets/personal/ig-17-cookies.jpg" alt="Cookies" decoding="async" /><img src="assets/personal/ig-19-babka.jpg" alt="Babka" decoding="async" /></div>
+              <div class="bento-body"><span class="label c-blue">Baker on demand</span><h4>Birthday cakes, by request</h4><p>My kids place their orders; I attempt them. Ambitious, always.</p></div>
+            </article>
+            <article class="bento-card" data-zoom="assets/personal/ig-01-elephant-rattle.jpg" data-caption="Crochet friends">
+              <div class="bento-strip"><img src="assets/personal/ig-01-elephant-rattle.jpg" alt="Crocheted elephant rattle" decoding="async" /><img src="assets/personal/ig-09-crochet-rattle.jpg" alt="Crocheted rattle" decoding="async" /></div>
+              <div class="bento-body"><span class="label c-green">Yarn</span><h4>Crochet</h4><p>Mostly small, squishy creatures that rattle.</p></div>
+            </article>
+            <article class="bento-card" data-zoom="assets/personal/ig-20-inktober-moon.jpg" data-caption="Doodles and illustration">
+              <div class="bento-strip"><img src="assets/personal/ig-20-inktober-moon.jpg" alt="Inktober moon illustration" decoding="async" /><img src="assets/personal/ig-07-fashion-illus.jpg" alt="Fashion illustration" decoding="async" /></div>
+              <div class="bento-body"><span class="label c-purple">Ink &amp; paint</span><h4>Doodles &amp; painting</h4><p>Very much an amateur, very much having fun.</p></div>
+            </article>
+            <article class="bento-card bento-card--anim">
+              <div class="bento-body"><span class="label c-blue">Where it all started</span><h4>2D animation</h4><p>Short films, a demo reel and a few commercials from my animator days.</p>
+                <button type="button" class="btn btn-ghost" id="showAnim">Watch the shorts ▶</button></div>
+            </article>
+          </div>
+        </div>
+
+        <details class="all-makes" id="allMakes">
+          <summary>See everything I’ve made <span class="scribble-inline">(it’s a lot)</span></summary>
+          <div class="filter-bar" id="personalFilterBar" role="group" aria-label="Filter personal projects">
+            <button type="button" class="filter-btn active" data-filter="All">All (20)</button>
+            <button type="button" class="filter-btn" data-filter="Crochet">Crochet</button>
+            <button type="button" class="filter-btn" data-filter="Illustration">Illustration</button>
+            <button type="button" class="filter-btn" data-filter="Baking">Baking</button>
+            <button type="button" class="filter-btn" data-filter="Crafts">Crafts</button>
+            <button type="button" class="filter-btn" data-filter="2D Animation">2D Animation (5)</button>
+          </div>
+          <div class="personal-gallery" id="personalGallery"></div>
+          <div class="animation-grid" id="animationGrid" style="display:none;"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= ENDING ================= -->
+    <section id="contact" class="ending">
+      <div class="container">
+        <img class="float ending-art" src="assets/illus/me-laptop.webp" alt="Illustration of Batool sitting on a laptop with a mug of tea" decoding="async" />
+        <h2 class="ending-title">Thanks for dropping by!</h2>
+        <p class="ending-sub">Want the longer version of anything here? I’d love to walk you through it.</p>
+        <div class="contact-links">
+          <a href="mailto:batoolnhusain@gmail.com" class="contact-pill cp-ink">batoolnhusain@gmail.com</a>
+          <a href="https://www.linkedin.com/in/batoolhusain" target="_blank" rel="noopener" class="contact-pill cp-blue">LinkedIn ↗</a>
+          <a href="https://www.instagram.com/batoolmakes/" target="_blank" rel="noopener" class="contact-pill cp-purple">Instagram ↗</a>
+          <a href="https://vimeo.com/toolbott" target="_blank" rel="noopener" class="contact-pill cp-green">Vimeo ↗</a>
+          <a href="assets/resume/BatoolHusain_CV_2023.pdf" target="_blank" rel="noopener" class="contact-pill cp-yellow">Resume ↓</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>© <span id="yearNow">2026</span> Batool Husain</span>
+    <span>Made with post-its &amp; cake</span>
+  </footer>
+
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-label="Case study details">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div id="modalTitleBar"></div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close case study">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <img id="lightboxImg" src="" alt="" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
