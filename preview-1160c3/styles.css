@@ -875,12 +875,68 @@ html { scroll-padding-top: 84px; }
 .swipe::-webkit-scrollbar, .tl-wrap::-webkit-scrollbar { display: none; }
 .rotator { transition: opacity 0.25s, transform 0.25s var(--ease); }
 
-/* portraits */
-.process-grid { grid-template-columns: 1fr 1.25fr; }
-.process-art { position: relative; padding-top: 1.5rem; }
-.process-art img { width: 100%; }
-.p-1 { top: 0; left: 4%; color: var(--ink-muted); }
-.p-2 { top: 0; right: 2%; color: var(--green); transform: rotate(4deg); }
+/* portraits & process magic diagram */
+.process-grid { grid-template-columns: 0.85fr 1.45fr; gap: clamp(2rem, 4vw, 3.25rem); }
+.process-art { position: relative; padding-top: 0; }
+.process-stage {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+}
+.process-stage img { width: 100%; height: auto; display: block; }
+.pl {
+  position: absolute;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: clamp(0.62rem, 2.05cqw, 1.2rem);
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25em;
+  pointer-events: none;
+  user-select: none;
+}
+.pl-num {
+  color: var(--purple);
+  font-weight: 700;
+}
+.pl-1 {
+  left: 9.95%;
+  top: 39%;
+  transform: translate(-50%, -50%) rotate(-1.5deg);
+}
+.pl-2 {
+  left: 30.25%;
+  top: 14.1%;
+  transform: translate(-50%, -50%) rotate(-10deg);
+}
+.pl-3 {
+  left: 77.5%;
+  top: 9.8%;
+  transform: translate(-50%, -50%) rotate(3deg);
+}
+.pl-pill {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid rgba(116, 51, 255, 0.34);
+  border-radius: 999px;
+  padding: 0.22em 0.72em 0.16em;
+  box-shadow: 0 5px 18px rgba(116, 51, 255, 0.18);
+}
+.pl-4 {
+  left: 89.4%;
+  top: 47.7%;
+  transform: translate(-50%, -50%) rotate(2deg);
+}
+.pl-loop {
+  left: 77.2%;
+  top: 82.8%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  font-weight: 400;
+  font-size: clamp(0.56rem, 1.7cqw, 0.96rem);
+  color: var(--ink-soft);
+}
 .intro-art img { max-width: 500px; }
 .s-1 { top: 2%; left: 2%; }
 .s-2 { top: 6%; right: 2%; }
