@@ -16,8 +16,8 @@
 
   --purple: #7433ff;
   --purple-soft: #efe8ff;
-  --blue: #2851ff;
-  --blue-soft: #e6ecff;
+  --blue: #0a7da6;
+  --blue-soft: #e3f3f8;
   --green: #0a9f72;
   --green-soft: #ddf6ec;
   --yellow: #ffd83a;
@@ -221,7 +221,7 @@ strong { font-weight: 600; }
 
 /* tag chips (used by XR panel in app.js) */
 .tag-chip { display: inline-block; font-size: 0.74rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 999px; }
-.tag-blue { background: var(--blue-soft); color: #1b38b8; }
+.tag-blue { background: var(--blue-soft); color: #075c7a; }
 .tag-green { background: var(--green-soft); color: #067555; }
 .tag-purple { background: var(--purple-soft); color: #5420cc; }
 .tag-yellow { background: var(--yellow-soft); color: var(--ink); }
@@ -506,7 +506,7 @@ strong { font-weight: 600; }
 .chip { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; }
 .chip::before { content: "✓"; font-weight: 800; }
 .chip-green { background: var(--green-soft); color: #067555; }
-.chip-blue { background: var(--blue-soft); color: #1b38b8; }
+.chip-blue { background: var(--blue-soft); color: #075c7a; }
 .chip-purple { background: var(--purple-soft); color: #5420cc; }
 
 /* ---------- Small calls ---------- */
@@ -655,7 +655,7 @@ strong { font-weight: 600; }
 }
 .make-media-tilt img {
   width: 100%;
-  aspect-ratio: 4 / 3.2;
+  aspect-ratio: 4 / 3.08;
   object-fit: cover;
 }
 .make-pill {
