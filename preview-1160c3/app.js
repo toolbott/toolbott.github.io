@@ -141,50 +141,138 @@
 
     modalTitleBar.innerHTML = `<span class="tag-chip tag-blue">${c.company} · ${c.year}</span>`;
 
+    const escAttr = (s) => String(s || '').replace(/"/g, '&quot;');
+
+    const renderImages = (images, layout) => {
+      if (!images || !images.length) return '';
+      if (images.length === 1 || layout === 'full') {
+        return images
+          .map(
+            (im) => `
+          <figure class="modal-figure modal-figure--full">
+            <img src="${im.src}" alt="${escAttr(im.caption)}" data-zoom="${im.src}" data-caption="${escAttr(im.caption)}" decoding="async" />
+            ${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}
+          </figure>`
+          )
+          .join('');
+      }
+      const gridCls = layout === 'quad' ? 'modal-figure-grid modal-figure-grid--quad' : 'modal-figure-grid';
+      return `
+        <div class="${gridCls}">
+          ${images
+            .map(
+              (im) => `
+            <figure class="modal-figure" style="margin:0">
+              <img src="${im.src}" alt="${escAttr(im.caption)}" data-zoom="${im.src}" data-caption="${escAttr(im.caption)}" decoding="async" />
+              ${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}
+            </figure>`
+            )
+            .join('')}
+        </div>`;
+    };
+
+    const renderSub = (sub) => {
+      const h = sub.heading ? `<h4 class="modal-subhead">${sub.heading}</h4>` : '';
+      const paras = (sub.paragraphs || []).map((p) => `<p>${p}</p>`).join('');
+      const bullets = sub.bullets
+        ? `<ul class="bullet-clean">${sub.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`
+        : '';
+      const imgs = renderImages(sub.images, sub.imageLayout);
+      return `<div class="modal-sub">${h}${paras}${bullets}${imgs}</div>`;
+    };
+
+    const metaHtml = c.meta
+      ? `<dl class="modal-meta">
+          ${c.meta.type ? `<div><dt>Project</dt><dd>${c.meta.type}</dd></div>` : ''}
+          ${c.meta.client ? `<div><dt>Client</dt><dd>${c.meta.client}</dd></div>` : ''}
+          ${c.meta.role ? `<div><dt>My Role</dt><dd>${c.meta.role}</dd></div>` : ''}
+        </dl>`
+      : '';
+
     const sectionsHtml = c.sections
       .map((sec) => {
+        if (sec.divider) {
+          return `<div class="modal-divider"><span>${sec.divider}</span></div>`;
+        }
+        const lead = sec.lead ? `<p class="modal-lead">${sec.lead}</p>` : '';
         const paras = (sec.paragraphs || []).map((p) => `<p>${p}</p>`).join('');
         const bullets = sec.bullets
           ? `<ul class="bullet-clean">${sec.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`
           : '';
-        let imgs = '';
-        if (sec.images && sec.images.length === 1) {
-          const im = sec.images[0];
-          imgs = `
-            <figure class="modal-figure">
-              <img src="${im.src}" alt="${im.caption}" data-zoom="${im.src}" data-caption="${im.caption}" decoding="async" />
-              <figcaption>${im.caption}</figcaption>
-            </figure>`;
-        } else if (sec.images && sec.images.length > 1) {
-          imgs = `
-            <div class="modal-figure-grid">
-              ${sec.images
-                .map(
-                  (im) => `
-                <figure class="modal-figure" style="margin:0">
-                  <img src="${im.src}" alt="${im.caption}" data-zoom="${im.src}" data-caption="${im.caption}" decoding="async" />
-                  <figcaption>${im.caption}</figcaption>
-                </figure>`
-                )
-                .join('')}
-            </div>`;
-        }
         const video = sec.vimeo
-          ? `<div class="video-embed" style="margin-top:1.25rem;border-radius:14px;overflow:hidden;border:2px solid var(--ink)">
-               <iframe src="${sec.vimeo}" title="${c.title} prototype video" allow="fullscreen; picture-in-picture" allowfullscreen decoding="async"></iframe>
+          ? `<div class="video-embed" style="margin:1.1rem 0 1.35rem;border-radius:14px;overflow:hidden;border:1.5px solid var(--ink)">
+               <iframe src="${sec.vimeo}" title="${escAttr(c.title)} prototype video" allow="fullscreen; picture-in-picture" allowfullscreen decoding="async"></iframe>
              </div>`
           : '';
-        return `<div class="modal-section"><h3>${sec.heading}</h3>${paras}${bullets}${imgs}${video}</div>`;
+        const splitBlocks = sec.splitBlocks
+          ? `<div class="modal-splits">
+              ${sec.splitBlocks
+                .map(
+                  (sb) => `
+                <div class="modal-split">
+                  <div class="modal-split-media">
+                    <img src="${sb.image}" alt="${escAttr(sb.title)}" data-zoom="${sb.image}" data-caption="${escAttr(sb.title)}" decoding="async" />
+                  </div>
+                  <div class="modal-split-body">
+                    <h4>${sb.title}</h4>
+                    <ul class="bullet-clean">${(sb.bullets || []).map((b) => `<li>${b}</li>`).join('')}</ul>
+                  </div>
+                </div>`
+                )
+                .join('')}
+            </div>`
+          : '';
+        const columns = sec.columns
+          ? `<div class="modal-cols">
+              ${sec.columns
+                .map(
+                  (col) => `
+                <div class="modal-col-card">
+                  <h4>${col.title}</h4>
+                  <ul class="bullet-clean">${(col.bullets || []).map((b) => `<li>${b}</li>`).join('')}</ul>
+                </div>`
+                )
+                .join('')}
+            </div>`
+          : '';
+        const highlights = sec.highlights
+          ? `<div class="modal-highlights">
+              ${sec.highlights
+                .map(
+                  (hl) => `
+                <div class="modal-hl">
+                  <h4>${hl.title}</h4>
+                  <p>${hl.text}</p>
+                </div>`
+                )
+                .join('')}
+            </div>`
+          : '';
+        const imgs = renderImages(sec.images, sec.imageLayout);
+        const subs = (sec.subsections || []).map(renderSub).join('');
+        const bodyOrder = sec.imagesFirst
+          ? `${lead}${imgs}${paras}${bullets}${splitBlocks}${columns}${highlights}${video}${subs}`
+          : `${lead}${paras}${bullets}${video}${imgs}${splitBlocks}${columns}${highlights}${subs}`;
+        return `<div class="modal-section">${sec.heading ? `<h3>${sec.heading}</h3>` : ''}${bodyOrder}</div>`;
       })
       .join('');
 
+    const teamHtml = c.team
+      ? `<div class="modal-team">
+          <span class="label">The Team</span>
+          <p>${c.team.join(' · ')}</p>
+        </div>`
+      : '';
+
     modalBody.innerHTML = `
-      <img class="modal-hero-img" src="${c.banner}" alt="${c.title}" />
+      <img class="modal-hero-img" src="${c.banner}" alt="${escAttr(c.title)}" />
       <div class="modal-content">
         <h2>${c.title}</h2>
         <p class="modal-subtitle">${c.subtitle}</p>
+        ${metaHtml}
         ${c.nda ? `<div class="nda-note"><strong>NDA Note:</strong> ${c.nda}</div>` : ''}
         ${sectionsHtml}
+        ${teamHtml}
         <div class="modal-footer-nav">
           <button type="button" class="btn btn-ghost" data-jump-case="${prevCase.id}">← ${prevCase.title}</button>
           <button type="button" class="btn btn-primary" data-jump-case="${nextCase.id}">Next: ${nextCase.title} →</button>

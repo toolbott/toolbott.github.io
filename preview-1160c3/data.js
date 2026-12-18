@@ -309,98 +309,362 @@ window.PORTFOLIO_DATA = {
     {
       id: 'league-of-women-voters',
       title: 'League of Women Voters',
-      subtitle: 'Digital platform for civic storytelling & engagement',
+      subtitle: 'Giving the League of Women Voters a platform to digitally engage their constituents',
       company: 'General Assembly',
       category: 'General Assembly',
       year: '2016',
       banner: 'assets/cases/lwv/banner.jpg',
       summary:
-        'Designing “Making Democracy Work”—a mobile storytelling app giving constituents a voice and helping the League understand real-world impact.',
+        'Designing “Making Democracy Work”—a mobile storytelling platform giving constituents a voice and helping the League understand real-world impact.',
+      meta: {
+        type: 'Student Project at General Assembly (Hypothetical)',
+        client: 'The League of Women Voters',
+        role: 'Ideation · Persona creation · Interaction Design · Prototyping · Wireframing'
+      },
       sections: [
         {
-          heading: 'Project Brief & Solution',
+          heading: 'Project Brief',
+          lead:
+            'To better gauge the interests of their constituents and understand the impact of certain issues on their lives, the League wants a digital platform through which members can share their stories.'
+        },
+        {
+          heading: 'Solution',
           paragraphs: [
-            'Student Project at General Assembly (2-week sprint with Alice Fu, Leoul Samson, and Raymond Hsia). Role: Ideation, Persona Creation, Interaction Design, Prototyping, Wireframing.',
-            'Solution: A mobile app where constituents share personal stories in video, audio, or text tied to League-championed causes—educating users and letting community members support each other.'
+            'A mobile application which allows users to share their personal stories related to certain causes. This will help give them a voice and a community, and enable the League to better understand and connect with its constituents.'
           ],
           images: [
-            { src: 'assets/cases/lwv/solution.jpg', caption: 'Mobile storytelling solution concept.' }
+            { src: 'assets/cases/lwv/solution.jpg', caption: 'Key screens of the Making Democracy Work mobile storytelling app.' }
+          ],
+          imageLayout: 'full',
+          subsections: [
+            {
+              heading: 'Features',
+              bullets: [
+                'Platform for sharing stories in video, audio or written format',
+                'Educating users on causes championed by the League',
+                'Allowing users to connect and help each other'
+              ]
+            }
+          ]
+        },
+        { divider: 'Process' },
+        {
+          heading: 'Research',
+          imagesFirst: true,
+          images: [
+            { src: 'assets/cases/lwv/personas-team.jpg', caption: 'Persona notes and early synthesis.' },
+            { src: 'assets/cases/lwv/alice-leoul.jpg', caption: 'Synthesizing research findings on the wall.' },
+            { src: 'assets/cases/lwv/postit-discussion.jpg', caption: 'Group post-it discussion and affinity mapping.' },
+            { src: 'assets/cases/lwv/ray-working.jpg', caption: 'Mapping research insights with the team.' }
+          ],
+          imageLayout: 'quad',
+          subsections: [
+            {
+              heading: 'Primary Research',
+              bullets: [
+                '<strong>Interviews:</strong> Female activists who talked about struggles faced fighting for their causes.',
+                '<strong>Survey:</strong> To better gauge people’s awareness of the League. We learned that from those who know of the League, a large percent are under the impression that it caters exclusively to women.'
+              ],
+              images: [
+                { src: 'assets/cases/lwv/primary-research.jpg', caption: 'Survey breakdown of awareness and gender perception of the League.' }
+              ],
+              imageLayout: 'full'
+            },
+            {
+              heading: 'Secondary Research',
+              bullets: [
+                '<strong>Comparative analysis:</strong> Studied constituent interaction and social media presence of organizations like “Asian American Legal Defense and Education Fund” and “Rock The Vote”.',
+                '<strong>Examined the League’s existing online presence:</strong> Unclear objectives and role, and decline in site visits in recent months — which is alarming considering that it is an election year.'
+              ],
+              images: [
+                { src: 'assets/cases/lwv/secondary-research.jpg', caption: 'Website engagement metrics and traffic trends.' }
+              ],
+              imageLayout: 'full'
+            }
           ]
         },
         {
-          heading: 'Research & Personas',
-          paragraphs: [
-            'We interviewed female activists and ran an awareness survey—discovering many people mistakenly thought the League catered exclusively to women! Comparative research against Rock The Vote and AALDEF revealed opportunities to clarify the mission.',
-            'Three core personas emerged: the enthusiastic activist, the person directly affected by an issue, and the curious citizen seeking information.'
-          ],
-          images: [
-            { src: 'assets/cases/lwv/postit-discussion.jpg', caption: 'Post-it synthesis with the team.' },
-            { src: 'assets/cases/lwv/primary-research.jpg', caption: 'Primary research highlights.' },
-            { src: 'assets/cases/lwv/secondary-research.jpg', caption: 'Secondary & comparative research.' },
-            { src: 'assets/cases/lwv/personas-chart.jpg', caption: 'Three core user personas.' }
-          ]
-        },
-        {
-          heading: 'User Journey, Testing & Iterations',
+          heading: 'Personas',
+          paragraphs: ['Three main users emerged from our research:'],
           bullets: [
-            'More Focus: Scoped story topics to causes actively championed by the League.',
-            'Enabled Comments & External Sharing: Users wanted to rally friends and support one another.',
-            'Renamed the App: Recommended naming it after the League’s powerful slogan “Making Democracy Work” to avoid the misleading gender assumption.'
+            'The enthusiastic activist, wanting to make a difference in the world',
+            'The person directly affected by the issues being championed',
+            'Individual seeking information on the causes'
           ],
           images: [
-            { src: 'assets/cases/lwv/user-journey.jpg', caption: 'User journey through the app.' },
-            { src: 'assets/cases/lwv/testing-changes.jpg', caption: 'Changes driven by usability testing.' },
-            { src: 'assets/cases/lwv/iterations.jpg', caption: 'Design iterations across testing rounds.' },
-            { src: 'assets/cases/lwv/future.png', caption: 'Future possibilities roadmap.' }
+            { src: 'assets/cases/lwv/personas-chart.jpg', caption: 'Key personas — Sarah, Catherine, and Luke — and their engagement arcs.' }
+          ],
+          imageLayout: 'full'
+        },
+        {
+          heading: 'User Journey Through App',
+          images: [
+            { src: 'assets/cases/lwv/user-journey.jpg', caption: 'Catherine’s journey through the app, starting at the home screen.' }
+          ],
+          imageLayout: 'full'
+        },
+        {
+          heading: 'Inspiration from Successful Sharing Platforms',
+          images: [
+            { src: 'assets/cases/lwv/inspiration.jpg', caption: 'Studying how Facebook, Instagram, Humans of NY, and Taktica drive sharing and engagement.' }
+          ],
+          imageLayout: 'full'
+        },
+        {
+          heading: 'Changes Based on User Testing',
+          imagesFirst: true,
+          images: [
+            { src: 'assets/cases/lwv/testing-changes.jpg', caption: 'Paper wireframes and live usability testing sessions.' }
+          ],
+          imageLayout: 'full',
+          highlights: [
+            {
+              title: 'More Focus',
+              text: 'In our original idea, the app allowed for people to post about any issues they had. However, we decided to restrict story topics to the causes that were currently of interest to the League.'
+            },
+            {
+              title: 'Enabling Comments',
+              text: 'Users desired a means to comment, connect and help one another. We originally didn’t include this feature to avoid cyber bullying.'
+            },
+            {
+              title: 'Enabling Sharing',
+              text: 'Users wanted to share posts with friends and family outside the app community. We realized that this would help generate more traction for the cause, and rally support from people not directly affected by the issue. This is based on the hypothesis that a person is more likely to get involved when an issue affects someone they know.'
+            },
+            {
+              title: 'Resolved Heuristic Problems',
+              text: 'We discovered and resolved issues regarding “clickability”, “visibility” and functionality of design elements.'
+            },
+            {
+              title: 'The Name of the App',
+              text: 'Since research showed that “League of Women Voters” was misleading, we chose to advise the client to call the app by the League’s slogan: “Making Democracy Work”. This is in line with the League’s agenda and is a very powerful phrase that makes a big impression.'
+            }
           ]
+        },
+        {
+          heading: 'Iterations',
+          images: [
+            { src: 'assets/cases/lwv/iterations.jpg', caption: 'Screen-by-screen design iterations and the shift to “Making Democracy Work”.' }
+          ],
+          imageLayout: 'full'
+        },
+        {
+          heading: 'Future Possibilities',
+          images: [
+            { src: 'assets/cases/lwv/future.png', caption: 'Flagging/moderation, search & filtering, and live pop-up recording booths at events.' }
+          ],
+          imageLayout: 'full'
         }
-      ]
+      ],
+      team: ['Batool Husain', 'Alice Fu', 'Leoul Samson', 'Raymond Hsia']
     },
     {
       id: 'peakfoqus',
       title: 'Project: Peakfoqus',
-      subtitle: 'Smartwatch + Mobile app connecting seniors & caregivers',
+      subtitle: 'Designing a smart solution to connect seniors with caregivers',
       company: 'General Assembly',
       category: 'General Assembly',
       year: '2016',
       banner: 'assets/cases/peakfoqus/banner.jpg',
       summary:
-        'Empowering aging-in-place seniors to live independently while giving loved ones peace of mind around medication, heart rate, and emergencies.',
+        'Empowering independent seniors to age in place while giving caregivers peace of mind around medication, heart rate, and emergencies.',
+      meta: {
+        type: 'Student Project at General Assembly',
+        client: 'Peakfoqus',
+        role: 'Ideation · Persona creation · Interaction Design · Paper prototyping · Wireframing'
+      },
       sections: [
         {
-          heading: 'Brief & Dual-Device Solution',
+          heading: 'Project Brief',
+          lead:
+            'Create a smart solution for independent seniors to connect with their caregivers. Provide them with the assistance they require while empowering them to live independently.'
+        },
+        {
+          heading: 'Solution',
           paragraphs: [
-            'Client project at General Assembly (with Carolina Yeomans & Gladia Castro). Role: Ideation, Persona Creation, Interaction Design, Paper Prototyping, Wireframing.',
-            'Aging-in-place seniors disliked stigmatizing medical pendants—they wanted to feel tech-savvy and intrigued by smartwatches! We paired a Caregiver Mobile App (medication schedules, location, heart rate, stickers/texts) with a Senior Smartwatch App (medication reminders, charge/wear nudges, template replies, built-in 911).'
+            'We designed a system where the caregivers would have a mobile app that linked up to a smartwatch app used by the senior:'
           ],
-          images: [
-            { src: 'assets/cases/peakfoqus/caretaker-app.jpg', caption: 'Mobile app features for caregivers.' },
-            { src: 'assets/cases/peakfoqus/watch-app.jpg', caption: 'Smartwatch features for independent seniors.' }
+          splitBlocks: [
+            {
+              title: 'Mobile app for Caretakers',
+              image: 'assets/cases/peakfoqus/caretaker-app.jpg',
+              bullets: [
+                'Managing medication/appointment schedule',
+                'Setting up medication reminders',
+                'Tracking location',
+                'Sending text messages and stickers',
+                'Tracking heart rate',
+                'Receiving alerts on senior’s health, safety and medicine intake'
+              ]
+            },
+            {
+              title: 'Smart Watch app for Seniors',
+              image: 'assets/cases/peakfoqus/watch-app.jpg',
+              bullets: [
+                'Reminders for medication and appointments',
+                'Alerts for low battery, too much distance from phone',
+                'Reminder to put watch on again after charging',
+                'Ability to receive text and sticker messages from loved ones',
+                'Ability to send a sticker or message from templates',
+                'Emergency 911 button (built-in)'
+              ]
+            }
+          ]
+        },
+        { divider: 'Process' },
+        {
+          heading: 'Research',
+          subsections: [
+            {
+              heading: '1) Competitive Analysis',
+              paragraphs: [
+                'We conducted market research on health apps and senior wearable devices.'
+              ],
+              images: [
+                { src: 'assets/cases/peakfoqus/competitive.jpg', caption: 'Competitive landscape of senior health wearables and caregiver apps.' }
+              ],
+              imageLayout: 'full'
+            },
+            {
+              heading: '2) Surveys & Interviews',
+              paragraphs: [
+                'We surveyed and interviewed both aging-in-place seniors and their family caregivers to understand daily routines, pain points, and attitudes toward wearable technology.'
+              ]
+            },
+            {
+              heading: '3) Creating Personas',
+              images: [
+                { src: 'assets/cases/peakfoqus/personas.jpg', caption: 'Three personas: Gladys (independent senior), Nancy (caregiver), and Sara (caregiver).' }
+              ],
+              imageLayout: 'full'
+            }
+          ],
+          columns: [
+            {
+              title: 'Research Insights — Aging-in-place Seniors',
+              bullets: [
+                'Value independence',
+                'Dislike wearing pendants/specialized devices',
+                'Want to feel technologically relevant',
+                'Intrigued by smart watches'
+              ]
+            },
+            {
+              title: 'Research Insights — Caregivers',
+              bullets: [
+                'Want to keep a check on seniors’ medicine intake',
+                'Location tracking for emergencies',
+                'Being able to reach them easily',
+                'Don’t want another social media/messaging app'
+              ]
+            }
           ]
         },
         {
-          heading: 'Research, Personas & Sketching',
+          heading: 'Ideation & Feature Prioritization',
           images: [
-            { src: 'assets/cases/peakfoqus/competitive.jpg', caption: 'Competitive analysis of senior health wearables.' },
-            { src: 'assets/cases/peakfoqus/personas.jpg', caption: 'Senior & caregiver personas.' },
-            { src: 'assets/cases/peakfoqus/ideation-1.jpg', caption: 'Feature prioritization & ideation.' },
-            { src: 'assets/cases/peakfoqus/sketch-1.jpg', caption: 'Early UI sketches.' }
+            { src: 'assets/cases/peakfoqus/ideation-1.jpg', caption: 'Sticky-note ideation and feature mapping with the team.' },
+            { src: 'assets/cases/peakfoqus/ideation-2.jpg', caption: 'Prioritizing core senior and caregiver workflows.' }
           ]
         },
         {
-          heading: 'Prototype & Home Screen Evolution',
+          heading: 'Early Sketches',
+          images: [
+            { src: 'assets/cases/peakfoqus/sketch-1.jpg', caption: 'Early UI exploration sketches.' },
+            { src: 'assets/cases/peakfoqus/sketch-2.jpg', caption: 'Exploring caregiver dashboard layouts.' },
+            { src: 'assets/cases/peakfoqus/sketch-reminders-1.jpg', caption: 'Medication reminders flow sketch (part 1).' },
+            { src: 'assets/cases/peakfoqus/sketch-reminders-2.jpg', caption: 'Medication reminders flow sketch (part 2).' }
+          ],
+          imageLayout: 'quad'
+        },
+        {
+          heading: 'Final Concept',
+          images: [
+            { src: 'assets/cases/peakfoqus/final-concept.jpg', caption: 'Hand-drawn storyboard illustrating the smartwatch-to-caregiver connection.' }
+          ],
+          imageLayout: 'full'
+        },
+        {
+          heading: 'Prototype',
+          vimeo: 'https://player.vimeo.com/video/176713686',
+          subsections: [
+            {
+              heading: 'Home page: Important information at first glance',
+              paragraphs: [
+                'Medical data and messaging screen are one tap away for quick access.'
+              ],
+              images: [
+                { src: 'assets/cases/peakfoqus/proto-home.jpg', caption: 'Home screen connecting messaging, daily overview, and medical data.' }
+              ],
+              imageLayout: 'full'
+            },
+            {
+              heading: 'Medicine intake & emergency location',
+              paragraphs: [
+                'Loved ones can keep track of seniors’ medicine intake, and detect location during emergencies.'
+              ],
+              images: [
+                { src: 'assets/cases/peakfoqus/proto-meds.jpg', caption: 'Emergency location map and live alert notifications.' }
+              ],
+              imageLayout: 'full'
+            },
+            {
+              heading: 'Setting reminders for medication',
+              images: [
+                { src: 'assets/cases/peakfoqus/proto-reminders.jpg', caption: 'Step-by-step medication reminder setup flow.' }
+              ],
+              imageLayout: 'full'
+            }
+          ]
+        },
+        {
+          heading: 'User Testing Insights',
+          bullets: [
+            'Features important to users: Fall detection, Medication Reminders, Location Tracking.',
+            'Seniors not eager to use their phones, or learn a new app.',
+            'Various changes needed to UI for clarity and usability.',
+            'Home screen optimization required.'
+          ]
+        },
+        {
+          heading: 'Iterations',
           paragraphs: [
-            'Testing showed caregivers prioritized fall detection, medication reminders, and location tracking at a single glance—leading to a streamlined home screen evolution. We also gave honest hardware recommendations (evaluating iPads/Fitbits, designing senior-friendly watch straps, and using rhymes/jingles to help remember emergency actions).'
+            'Sample of iterative process: The evolution of the home screen.'
           ],
           images: [
-            { src: 'assets/cases/peakfoqus/proto-home.jpg', caption: 'Home screen: critical info at first glance.' },
-            { src: 'assets/cases/peakfoqus/proto-meds.jpg', caption: 'Medicine intake & emergency location view.' },
-            { src: 'assets/cases/peakfoqus/proto-reminders.jpg', caption: 'Setting medication reminders.' },
-            { src: 'assets/cases/peakfoqus/iterations.jpg', caption: 'Iterative evolution of the home screen.' }
+            { src: 'assets/cases/peakfoqus/iterations.jpg', caption: 'How the caregiver home screen evolved across testing rounds.' }
           ],
-          vimeo: 'https://player.vimeo.com/video/176713686'
+          imageLayout: 'full'
+        },
+        {
+          heading: 'Conclusions and Recommendations',
+          subsections: [
+            {
+              heading: '1) Seniors and smartwatches',
+              bullets: [
+                'Interested in watch, but can they comfortably use it? (Issues like deteriorating sight and motor skills were common)',
+                'They need convincing to adopt a new device, and learning curve is high.'
+              ]
+            },
+            {
+              heading: '2) Look into other devices, such as:',
+              bullets: [
+                '<strong>iPads:</strong> Seniors are already using them.',
+                '<strong>Fitbits:</strong> Water resistant and durable, and have a long battery life.'
+              ]
+            },
+            {
+              heading: '3) If client decides to stick with smart watch:',
+              bullets: [
+                'Long term testing recommended to evaluate seniors’ usage of watch.',
+                'Help seniors learn how to use emergency button on watch: We suggest utilizing memory tricks like creating jingles and rhymes to help seniors remember functionality.',
+                'Since we are working with the Apple Watch, if/when Apple launches the built-in fall alert feature, steps should be taken to incorporate fall alerts into the mobile app.',
+                'A senior-friendly watch strap should be designed.'
+              ]
+            }
+          ]
         }
-      ]
+      ],
+      team: ['Batool Husain', 'Carolina Yeomans', 'Gladia Castro']
     }
   ],
 
