@@ -48,43 +48,81 @@ window.PORTFOLIO_DATA = {
       banner: 'assets/cases/google/banner.jpg',
       summary:
         'Streamlining internal resource forecasting (Resource Symphony) and designing a ground-up maintenance work-order app for Google Data Center technicians (CRUX).',
+      meta: {
+        client: 'Google (Internal Enterprise)',
+        type: 'Full-Time Product Design',
+        role: 'UX Research · Workshops · CUJs · Wireframing · Design Systems · Validation'
+      },
       nda:
         'During this chapter at Google, I worked on internal enterprise products used by Googlers. Due to NDA, I cannot show internal UI screens online—here is an overview of my role and design process.',
       sections: [
         {
-          heading: 'Overview — Two Core Product Areas',
-          bullets: [
-            'Resource Symphony: A product used by multiple personas such as Resource Managers to order, manage, monitor, and optimize internal resources utilized by their product areas.',
-            'CRUX: A tool used by Technicians at Google Data Centers to manage work orders for maintenance and repair.'
+          step: '01',
+          accent: 'c-purple',
+          heading: 'Two core product areas.',
+          headingLight: 'Enterprise forecasting & data center operations.',
+          columns: [
+            {
+              tone: 'purple',
+              title: 'Resource Symphony',
+              bullets: [
+                'Used by Executives, Resource Managers, and internal personas to order, manage, monitor, and optimize internal resources across product areas.'
+              ]
+            },
+            {
+              tone: 'green',
+              title: 'CRUX',
+              bullets: [
+                'Built for Technicians at Google Data Centers to manage maintenance and repair work orders across assets and locations.'
+              ]
+            }
           ]
         },
         {
-          heading: 'Resource Symphony',
+          step: '02',
+          accent: 'c-blue',
+          heading: 'Resource Symphony.',
+          headingLight: 'Unifying finance, forecasting & utilization.',
           paragraphs: [
-            'Resource Symphony was an undertaking to streamline and consolidate internal finance and resource management tools used by Executives, Resource Managers, and other internal personas. It covers a broad range of user journeys, from finance and forecasting, to efficiency and utilization.',
-            'This application grew into an extensive product offering users a means to order, manage, and monitor their resources—becoming an integral part of their workflow so product areas within Google run more efficiently.',
-            'I was part of a bigger team of Product Designers supporting all aspects of this product. We were each responsible for multiple workflows—conducting user research, partnering closely with cross-functional teams, and shaping the overall vision and direction.'
+            'Resource Symphony was an undertaking to streamline and consolidate internal finance and resource management tools. It spans a broad range of user journeys—from finance and forecasting to efficiency and utilization—and grew into an integral daily workflow that keeps Google’s product areas running smoothly.',
+            'As part of a larger team of Product Designers, I owned multiple end-to-end workflows, partnering closely with cross-functional teams to shape both day-to-day usability and long-term product direction.'
           ],
-          bullets: [
-            'User research to understand needs and requirements.',
-            'Brainstorming and whiteboard sessions with partners to explore product and design direction.',
-            'Conducting and contributing to design thinking workshops for various parts of the tool.',
-            'Wireframing and iterating based on feedback throughout the design process.',
-            'Creating mockups for implementation and contributing to the product design system.',
-            'Working closely with engineering through implementation and talking to users post-launch to gauge adoption.'
+          pills: [
+            'User research',
+            'Whiteboard sessions',
+            'Design thinking workshops',
+            'Wireframing & iteration',
+            'Design system contributions',
+            'Post-launch adoption checks'
           ]
         },
         {
-          heading: 'CRUX — Data Center Maintenance Tool',
+          step: '03',
+          accent: 'c-green',
+          heading: 'CRUX — Data Center Maintenance.',
+          headingLight: 'Replacing a legacy 3rd-party tool from the ground up.',
           paragraphs: [
-            'The purpose of CRUX was to replace a 3rd-party tool used by technicians to track maintenance work orders across assets and locations in Google data centers.',
-            'Partnering with an incredible UX researcher (Bella Chu), I received a thorough, well-researched design brief and collaborated end-to-end with engineering and technicians.'
+            'CRUX was designed to replace a 3rd-party tool used by Google Data Center technicians to track maintenance work orders across hardware assets and physical locations.',
+            'Partnering closely with an incredible UX researcher (Bella Chu), I started from a deeply researched design brief and collaborated end-to-end with engineering and technicians.'
           ],
-          bullets: [
-            'Created Critical User Journeys (CUJs) together from Bella’s user interviews to anchor product requirements.',
-            'Sketched UI options, site flows, and user paths from design thinking workshop insights.',
-            'Conducted an on-site design validation and usability testing workshop inside one of the data centers to ensure the real problem was being solved.',
-            'Iterated on workshop learnings, handed off designs, marked up redlines, and ran design audits on built pages alongside ongoing usability testing.'
+          callout: {
+            tone: 'gold',
+            label: 'On-Site Validation',
+            text: 'We took our prototypes straight into an active Google data center for an on-site design validation and usability testing workshop—making sure we were solving technicians’ real floor-level problems.'
+          },
+          highlights: [
+            {
+              title: 'CUJs anchored in real interviews',
+              text: 'Translated Bella’s technician interviews into Critical User Journeys (CUJs) to align product and engineering around what mattered most.'
+            },
+            {
+              title: 'Workshops to flows',
+              text: 'Sketched UI options, site flows, and user paths directly from cross-functional design thinking workshops.'
+            },
+            {
+              title: 'Audit through launch',
+              text: 'Iterated on data-center workshop learnings, handed off redlines, ran design audits on built pages, and kept testing post-launch.'
+            }
           ]
         }
       ]
@@ -92,64 +130,85 @@ window.PORTFOLIO_DATA = {
     {
       id: 'sap-chatbot-builder',
       title: 'Chatbot Builder',
-      subtitle: 'A platform to create enterprise chatbots',
+      subtitle: 'A Conversational AI platform for enterprise teams to build their own chatbots',
       company: 'SAP',
       category: 'SAP',
       year: '2017',
       banner: 'assets/cases/chatbot/banner.jpg',
       summary:
         'Designing a Conversational AI builder at SAP’s Innovation Center Network so enterprise teams can train and launch chatbots with branching dialog flows.',
+      meta: {
+        client: 'SAP Innovation Center Network',
+        type: 'Enterprise Conversational AI',
+        role: 'Stakeholder Interviews · Design Thinking Workshops · Flows · Wireframing & Mockups'
+      },
       nda:
-        'While at SAP’s Innovation Center Network, I worked on internal and external Conversational AI projects. Due to NDAs, final UI wireframes are omitted, but process photos and my end-to-end infographic are included below.',
+        'While at SAP’s Innovation Center Network, I worked on internal and external Conversational AI projects. Due to NDAs, final UI wireframes and application flows are omitted, though I’m happy to discuss the work in person with permission.',
       sections: [
         {
-          heading: 'Goal & My Role',
-          paragraphs: [
-            'Goal: Build a platform utilizing machine learning and natural language processing so enterprise users can create chatbots for their customers and employees.'
-          ],
-          bullets: [
-            'Stakeholder interviews',
-            'Conducting design thinking workshops',
-            'Brainstorming with the team for best solutions',
-            'Wireframing & creating mockups'
-          ],
+          step: '01',
+          accent: 'c-purple',
+          heading: 'The goal & the team.',
+          headingLight: 'Making ML and NLP approachable for enterprise builders.',
+          lead:
+            'Build a platform powered by machine learning and natural language processing so enterprise teams can create chatbots for their customers and employees.',
           images: [
             { src: 'assets/cases/chatbot/team.png', caption: 'The chatbot project team at SAP Innovation Center Network.' }
-          ]
+          ],
+          imageLayout: 'full'
         },
         {
-          heading: 'Step 1: Wrapping My Head Around How Chatbots Work',
+          step: '02',
+          accent: 'c-blue',
+          heading: 'Wrapping my head around chatbots.',
+          headingLight: 'Sketching the pipeline before designing the UI.',
           paragraphs: [
-            'This involved talking to lots of engineers and stakeholders and spending hours sketching out a visual representation of how chatbots are trained and created—which turned into an end-to-end infographic used across the org.'
+            'Before jumping into screens, I talked to engineers and stakeholders across the org and spent hours sketching how chatbots are actually trained and built. That exploration turned into an end-to-end visual infographic used across the team.'
           ],
           images: [
-            { src: 'assets/cases/chatbot/diagram.png', caption: 'Infographic depicting how the chatbot creation process works end-to-end.' }
-          ]
+            { src: 'assets/cases/chatbot/diagram.png', caption: 'End-to-end infographic depicting how the chatbot creation process works (tap to zoom).' }
+          ],
+          imageLayout: 'full'
         },
         {
-          heading: 'Step 2: Research & Workshops',
+          step: '03',
+          accent: 'c-green',
+          heading: 'Research & design thinking workshops.',
+          headingLight: 'Aligning stakeholders before locking features.',
           paragraphs: [
-            'Trend and competitive analysis with the team, paired with multiple design thinking workshops with stakeholders and team members.'
+            'We ran trend and competitive analyses alongside multiple design thinking workshops with stakeholders and engineering to map user mental models and prioritize what a chatbot creator actually needs.'
           ],
           images: [
-            { src: 'assets/cases/chatbot/research-1.png', caption: 'Research synthesis and competitive analysis.' },
+            { src: 'assets/cases/chatbot/research-1.png', caption: 'Research synthesis and competitive landscape.' },
             { src: 'assets/cases/chatbot/research-2.jpg', caption: 'Design thinking workshop walls.' },
             { src: 'assets/cases/chatbot/research-3.jpg', caption: 'Mapping concepts with stakeholders.' }
           ]
         },
         {
-          heading: 'Step 3: All of the Flows!',
+          step: '04',
+          accent: 'c-purple',
+          heading: 'All of the flows!',
+          headingLight: 'Context, memory, branching & paper prototyping.',
           paragraphs: [
-            'We created user journey flows and an application flow for the product, then ran a workshop specifically to define how the dialog flow builder should work. Key insights included the need for context and memory, branching flows, and switching between intents. We built a paper prototype of the dialog builder to test early with users.'
+            'We mapped full user journeys and application flows, then ran a focused workshop specifically to crack the dialog flow builder. To test our thinking fast, we built a paper prototype of the dialog builder and put it in front of users.'
           ],
+          callout: {
+            tone: 'gold',
+            label: 'Dialog Builder Insights',
+            text: 'Real conversations aren’t linear—our workshop surfaced three must-haves for the builder: context and memory across turns, branching dialog paths, and the ability to switch cleanly between intents.'
+          },
           images: [
             { src: 'assets/cases/chatbot/flows.jpg', caption: 'Paper prototyping and dialog flow workshop.' }
-          ]
+          ],
+          imageLayout: 'full'
         },
         {
-          heading: 'Steps 4 & 5: Wireframes & User Testing',
+          step: '05',
+          accent: 'c-blue',
+          heading: 'Wireframes & user testing.',
+          headingLight: 'Validating whether the builder actually felt intuitive.',
           paragraphs: [
-            'Using insights from the workshops, I created wireframes and mockups for the chatbot builder (under NDA) and ran usability testing sessions to validate how intuitive the builder felt—leading to meaningful structural refinements.'
+            'Translating every workshop insight into wireframes and mockups (under NDA), we ran usability testing sessions to see how intuitive the builder truly felt—uncovering findings that drove meaningful structural refinements.'
           ],
           images: [
             { src: 'assets/cases/chatbot/wireframes.jpg', caption: 'Sketching & wireframing sessions.' },
@@ -161,147 +220,263 @@ window.PORTFOLIO_DATA = {
     {
       id: 'chatbot-infographic',
       title: 'Chatbot Builder Infographic',
-      subtitle: 'Learning & visualizing how chatbots work',
+      subtitle: 'Learning & visualizing how chatbots work end-to-end',
       company: 'SAP',
       category: 'SAP',
       year: '2017',
       banner: 'assets/cases/infographic/banner.jpg',
       summary:
         'Translating a highly technical ML/NLP chatbot training pipeline into a clear, friendly visual diagram for non-technical stakeholders.',
+      meta: {
+        client: 'SAP Innovation Center Network',
+        type: 'Visual Storytelling & Information Architecture',
+        role: 'Technical Synthesis · Sketching · Infographic Design'
+      },
       sections: [
         {
-          heading: 'The Challenge',
-          paragraphs: [
-            'To help stakeholders understand the highly technical process of how chatbots are trained, structured, and created, I was asked at SAP to design an infographic that made the entire pipeline easy to digest at a glance.'
-          ]
+          step: '01',
+          accent: 'c-purple',
+          heading: 'The challenge.',
+          headingLight: 'Making a dense ML pipeline easy to digest at a glance.',
+          lead:
+            'To help stakeholders understand the highly technical process of how chatbots are trained, structured, and created, SAP asked me to turn the entire pipeline into a single clear infographic.'
         },
         {
-          heading: 'From Whiteboard Chaos to Visual Clarity',
+          step: '02',
+          accent: 'c-blue',
+          heading: 'From whiteboard chaos to clear narrative.',
+          headingLight: 'Sketching until the technical steps clicked.',
           paragraphs: [
-            'This project married my illustration roots with UX information architecture—moving from messy engineering whiteboards to structured notebook sketches to the final clean end-to-end visual.'
+            'I started at the whiteboard with engineers to unpack every technical step, then iterated in my sketchbook to turn a tangled backend flow into a clean left-to-right story anyone in the room could follow.'
           ],
           images: [
             { src: 'assets/cases/infographic/whiteboard.jpg', caption: 'Early white-boarding sessions unpacking the NLP pipeline.' },
-            { src: 'assets/cases/infographic/sketches.jpg', caption: 'Sketches translating technical steps into a narrative flow.' }
+            { src: 'assets/cases/infographic/sketches.jpg', caption: 'Notebook sketches translating technical steps into a narrative flow.' }
           ]
         },
         {
-          heading: 'The Final Outcome',
+          step: '03',
+          accent: 'c-green',
+          heading: 'The final outcome.',
+          headingLight: 'One visual reference shared across the org.',
           images: [
-            { src: 'assets/cases/infographic/final.png', caption: 'Final Chatbot Platform End-to-End Diagram (click to zoom!).' }
-          ]
+            { src: 'assets/cases/infographic/final.png', caption: 'Final Chatbot Platform End-to-End Diagram (tap to zoom).' }
+          ],
+          imageLayout: 'full'
         }
       ]
     },
     {
       id: 'sap-kaleidoscope',
       title: 'SAP — Kaleidoscope',
-      subtitle: 'Voice UI (Amazon Alexa) integration exploration',
+      subtitle: 'Exploring Voice UI (Amazon Alexa) integration for an interactive showroom app',
       company: 'SAP',
       category: 'SAP',
       year: '2017',
       banner: 'assets/cases/kaleidoscope/banner.jpg',
       summary:
         'Exploring whether adding Amazon Alexa Voice UI to an interactive touch-screen showroom app added real user value—and discovering when to say no.',
+      meta: {
+        client: 'SAP Innovation Center (ICN)',
+        type: 'Voice UI Exploration',
+        role: 'User & Market Research · Ideation · Script Writing · Wizard-of-Oz Testing · Eng Support'
+      },
       sections: [
         {
-          heading: 'Context & My Role',
+          step: '01',
+          accent: 'c-purple',
+          heading: 'The brief & starting point.',
+          headingLight: 'Could Alexa elevate a walk-up touch screen?',
+          lead:
+            'Kaleidoscope was a touch UI application letting visitors at SAP’s Innovation Center browse active projects. I was asked to explore whether integrating Voice UI (Amazon Alexa) could make the experience richer.',
           paragraphs: [
-            'Kaleidoscope was a touch UI application allowing visitors at SAP’s Innovation Center (ICN) to browse and learn about active projects. I was tasked with exploring Voice UI (Amazon Alexa) integration to enhance the visitor experience.'
+            'We started by observing and interviewing visitors using the existing touch screen, pairing that with market research into how voice platforms actually work under the hood.'
           ],
-          bullets: [
-            'User Research & Secondary Research',
-            'Ideation & Brainstorming',
-            'Script Writing & Wizard-of-Oz Prototyping',
-            'User Testing & Engineering Support'
-          ]
-        },
-        {
-          heading: 'Research & Playing "Wizard of Oz"',
-          paragraphs: [
-            'We observed visitors using the existing touch app, studied NLP vs. command-based voice devices, and ran exploratory sessions where we role-played Alexa ourselves to uncover a wishlist: greeting nearby visitors, clarifying the product’s purpose upfront, acting as a guide, and supporting hands-free navigation.'
-          ],
+          callout: {
+            tone: 'purple',
+            label: 'Market Research Reality',
+            text: 'Some voice systems use NLP and machine learning to hold a real conversation—while others only recognize rigid, pre-programmed commands. Alexa at the time sat firmly in the command-based camp.'
+          },
           images: [
-            { src: 'assets/cases/kaleidoscope/research.jpg', caption: 'Exploratory research & voice flow brainstorming.' },
-            { src: 'assets/cases/kaleidoscope/testing.jpg', caption: 'User testing our Alexa conversation script with a low-fidelity prototype.' }
+            { src: 'assets/cases/kaleidoscope/research.jpg', caption: 'Observing visitors and mapping voice flows.' }
+          ],
+          imageLayout: 'full'
+        },
+        {
+          step: '02',
+          accent: 'c-blue',
+          heading: 'Playing “Wizard of Oz”.',
+          headingLight: 'Role-playing Alexa to discover what people actually wanted.',
+          paragraphs: [
+            'Before writing code, we ran exploratory sessions where we role-played Alexa ourselves. Watching how visitors naturally wanted to talk to the screen gave us a clear ideal wishlist:'
+          ],
+          pills: [
+            'Greet nearby visitors to draw them in',
+            'Make the app’s purpose obvious upfront',
+            'Act as a conversational help guide',
+            'Support voice navigation end-to-end'
           ]
         },
         {
-          heading: 'User Testing Feedback & Honest Outcome',
-          bullets: [
-            'The app name “Kaleidoscope” / “Kali” did not work well in voice recognition.',
-            'Visitors saw Alexa as a guide, not a replacement for actions easier with a quick tap.',
-            'If Alexa missed a command on the first try, users rarely tried speaking to it again.',
-            'Having to repeatedly re-activate the Alexa skill broke the conversational flow.'
+          step: '03',
+          accent: 'c-green',
+          heading: 'Scripted testing & real friction.',
+          headingLight: 'Putting a low-fi Alexa prototype in front of visitors.',
+          imagesFirst: true,
+          images: [
+            { src: 'assets/cases/kaleidoscope/testing.jpg', caption: 'User testing our Alexa conversation script with a low-fidelity prototype.' }
           ],
+          imageLayout: 'full',
           paragraphs: [
-            'Key Takeaway: Because first-time showroom visitors “happen upon” the screen and Alexa lacked natural conversation initiation at the time, we honestly questioned the value added—and decided to de-prioritize the voice feature in favor of higher-impact work.'
+            'We drafted an Alexa conversation script and ran low-fidelity usability tests—planning for weekly validation as engineering built it. Testing immediately surfaced six clear realities:'
+          ],
+          highlights: [
+            {
+              title: 'The name tripped voice recognition',
+              text: 'Neither “Kaleidoscope” nor “Kali” worked reliably with Alexa’s speech recognition.'
+            },
+            {
+              title: 'A guide, not a tap replacement',
+              text: 'Visitors saw Alexa as an occasional guide—they had zero desire to speak commands for actions faster with a quick tap.'
+            },
+            {
+              title: 'One strike and users gave up',
+              text: 'If Alexa missed or misunderstood a command on the first try, visitors rarely bothered speaking to it again.'
+            },
+            {
+              title: 'Constant re-activation broke flow',
+              text: 'Having to re-trigger the Alexa skill repeatedly in a single session felt jarring, and first-time visitors needed much stronger onboarding.'
+            }
           ]
+        },
+        {
+          step: '04',
+          accent: 'c-purple',
+          heading: 'The honest call.',
+          headingLight: 'Knowing when not to ship a feature.',
+          paragraphs: [
+            'Because first-time showroom visitors “happen upon” the screen—and Alexa couldn’t initiate conversations, maintain a session without re-activation, or handle open NLP—we stepped back and asked the hardest UX question: what value is this actually adding?'
+          ],
+          callout: {
+            tone: 'gold',
+            label: 'Outcome',
+            text: 'In the end, we chose to de-prioritize the voice integration in favor of higher-value work—saving engineering months on a feature users didn’t truly need.'
+          }
         }
       ]
     },
     {
       id: 'whitehat-sentinel',
       title: 'WhiteHat Sentinel',
-      subtitle: 'Web Application Security (SAST & DAST)',
+      subtitle: 'Web Application Security (SAST & DAST) for security teams and developers',
       company: 'WhiteHat Security',
       category: 'WhiteHat Security',
       year: '2017–2019',
       banner: 'assets/cases/sentinel/banner.jpg',
       summary:
         'Designing new capabilities for a mature 10–15 year old security platform used daily by security teams and developers to catch web vulnerabilities.',
+      meta: {
+        client: 'WhiteHat Security',
+        type: 'Enterprise Web Security (SAST & DAST)',
+        role: 'User Research · Brainstorming · Sketching · Wireframes & Mockups · Usability Testing'
+      },
       nda:
-        'Due to NDA, wireframes and UI artifacts cannot be shown here, though I am always happy to walk through my process and learnings in conversation.',
+        'Due to NDA, wireframes and UI artifacts cannot be shown here, though I am always happy to walk through my process and learnings upon request.',
       sections: [
         {
-          heading: 'Overview',
+          step: '01',
+          accent: 'c-purple',
+          heading: 'The product & its users.',
+          headingLight: 'High-stakes security workflows with 15 years of history.',
+          lead:
+            'Sentinel is a SAST (Static Application Security Testing) and DAST (Dynamic Application Security Testing) platform that lets companies scan web applications for vulnerabilities both before and after launch.',
           paragraphs: [
-            'Sentinel is a SAST (Static Application Security Testing) and DAST (Dynamic Application Security Testing) product enabling companies to scan web applications for vulnerabilities both before and after launch. Primary users: Security teams and developers.'
-          ],
-          bullets: [
-            'Conducted user research to understand requirements for new roadmap features.',
-            'Organized cross-functional brainstorming sessions and created rough sketches early.',
-            'Iterated into wireframes and high-fidelity mockups validated via user testing.',
-            'Partnered closely with engineering through implementation and customer success post-launch.'
+            'Its primary users—security teams and developers—were deeply passionate and involved. In security, unexpected disruptions are costly, and even a sudden UI shift can slow down critical work.'
           ]
         },
         {
-          heading: 'My Process & Key Takeaways',
-          paragraphs: [
-            'Working on a mission-critical 10–15 year old product meant respecting legacy decisions and understanding why things were built the way they were before proposing change. In security workflows, sudden UI disruption is costly.',
-            'Biggest lesson: When a sudden feature request arrives, always pause and ask why—was it one extra-loud user, or do the majority of users share that pain point? And how does it tie to business goals so we don’t inadvertently hurt the broader user base?'
+          step: '02',
+          accent: 'c-blue',
+          heading: 'How I worked inside a 15-year-old codebase.',
+          headingLight: 'From roadmap request to post-launch monitoring.',
+          highlights: [
+            {
+              title: 'Start with the “why” & the history',
+              text: 'Whenever a roadmap feature came from my PM, I met with engineering leads, security experts, and customer success managers to understand why past decisions were made over the previous 10–15 years and how they shaped today’s constraints.'
+            },
+            {
+              title: 'Sketch early with engineering in the room',
+              text: 'I brought engineers into early white-boarding and sketching sessions—critical for navigating technical restrictions, earning buy-in, and tapping into their great problem-solving ideas.'
+            },
+            {
+              title: 'Iterate in the open & test with users',
+              text: 'Moved from rough sketches into wireframes and high-fidelity mockups, sharing progress constantly with the team and validating with real users along the way.'
+            },
+            {
+              title: 'Stay close past launch',
+              text: 'Partnered tightly with engineering through implementation, then monitored post-release feedback with customer service so we could act quickly whenever users hit friction.'
+            }
           ]
+        },
+        {
+          step: '03',
+          accent: 'c-green',
+          heading: 'The biggest takeaway.',
+          headingLight: 'Separating one loud voice from the majority.',
+          paragraphs: [
+            'Having an engaged, vocal user base made recruiting for research and testing a dream—but it also taught me one of the most valuable lessons of my UX career.'
+          ],
+          callout: {
+            tone: 'gold',
+            label: 'Career Lesson',
+            text: 'Always pause and ask your PM why a sudden requirement appeared: was there one extra-loud user making their opinion known? Do other users share it? How does it tie to business goals—and are we risking hurting the vast majority to satisfy a vocal few?'
+          }
         }
       ]
     },
     {
       id: 'whitehat-scout',
       title: 'WhiteHat Scout',
-      subtitle: 'Static Application Security Testing for Developers',
+      subtitle: 'Static Application Security Testing built for agile developers',
       company: 'WhiteHat Security',
       category: 'WhiteHat Security',
       year: '2018',
       banner: 'assets/cases/scout/banner.jpg',
       summary:
         'Helping developers make security scanning an early, painless habit inside agile workflows—and learning the hard truth about behavior change.',
-      nda: 'Due to NDA, UI wireframes and screens are omitted.',
+      meta: {
+        client: 'WhiteHat Security',
+        type: 'Developer Security Tool (SAST)',
+        role: 'Wireframing · Engineering Partnership · User Interviews & Testing · Adoption Strategy'
+      },
+      nda: 'Due to NDA, wireframes and UI artifacts cannot be shown here, though I am happy to discuss my process and learnings upon request.',
       sections: [
         {
-          heading: 'Overview & Goal',
-          paragraphs: [
-            'Scout is a SAST product built so developers can quickly check code for vulnerabilities on an ongoing basis within agile development cycles. Goal: encourage developers to make security an early, regular habit.'
-          ],
-          bullets: [
-            'Created wireframes based on research & requirements.',
-            'Worked closely with engineering on implementation.',
-            'Conducted user interviews and testing to gather feedback and brainstormed adoption improvements.'
+          step: '01',
+          accent: 'c-purple',
+          heading: 'The goal.',
+          headingLight: 'Making security an early, painless developer habit.',
+          lead:
+            'Scout was built so developers could quickly check their own code for vulnerabilities on an ongoing basis—fitting naturally into agile development cycles instead of waiting for late-stage security reviews.',
+          pills: [
+            'Wireframes from research & requirements',
+            'Close engineering implementation',
+            'Developer interviews & usability testing',
+            'Team adoption brainstorming'
           ]
         },
         {
-          heading: 'What I Learned',
-          bullets: [
-            'It is genuinely hard to get users to change deeply ingrained workflows!',
-            'Upfront, thorough user research is vital—earlier research would have surfaced blockers like developers not having permission to upload confidential code to an external web tool.'
+          step: '02',
+          accent: 'c-blue',
+          heading: 'What I learned.',
+          headingLight: 'The hard truth about behavior change & upfront research.',
+          callout: {
+            tone: 'gold',
+            label: 'Key Lesson',
+            text: 'Changing deeply ingrained developer workflows is hard—and thorough upfront research is non-negotiable. Earlier research would have surfaced real-world blockers right away, like developers not having permission to upload confidential code to an external web tool.'
+          },
+          paragraphs: [
+            'That experience permanently shaped how I approach developer tools today: understand trust boundaries, permissions, and existing habits before designing a single screen.'
           ]
         }
       ]
