@@ -40,21 +40,21 @@ window.PORTFOLIO_DATA = {
   caseStudies: [
     {
       id: 'google-enterprise',
-      title: 'Enterprise Tools at Google',
-      subtitle: 'What I can say under NDA — Resource Symphony & CRUX',
-      company: 'Google',
+      title: 'Google Cloud — Internal Infrastructure Tools',
+      subtitle: 'Resource management & deep infrastructure on the Unified Fulfillment & Optimization (UFO) team',
+      company: 'Google Cloud',
       category: 'Google',
       year: '2019–2023',
       banner: 'assets/cases/google/banner.jpg',
       summary:
-        'Streamlining internal resource forecasting (Resource Symphony) and designing a ground-up maintenance work-order app for Google Data Center technicians (CRUX).',
+        'Internal resource management and deep infrastructure tools built on Google Cloud’s UFO team — including Resource Symphony and CRUX for Google Data Centers.',
       meta: {
-        client: 'Google (Internal Enterprise)',
-        type: 'Full-Time Product Design',
+        client: 'Google Cloud (UFO Team)',
+        type: 'Internal Infrastructure & Resource Management',
         role: 'UX Research · Workshops · CUJs · Wireframing · Design Systems · Validation'
       },
       nda:
-        'During this chapter at Google, I worked on internal enterprise products used by Googlers. Due to NDA, I cannot show internal UI screens online—here is an overview of my role and design process.',
+        'On Google Cloud’s Unified Fulfillment & Optimization (UFO) team, I designed internal resource management and deep infrastructure tools supporting the business. Due to NDA, I cannot show internal UI screens online—here is an overview of my role and design process.',
       sections: [
         {
           step: '01',
