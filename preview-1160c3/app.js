@@ -139,7 +139,7 @@
     const nextCase = data.caseStudies[(idx + 1) % data.caseStudies.length];
     const prevCase = data.caseStudies[(idx - 1 + data.caseStudies.length) % data.caseStudies.length];
 
-    modalTitleBar.innerHTML = `<span class="tag-chip tag-blue">${c.company} · ${c.year}</span>`;
+    modalTitleBar.innerHTML = `<span class="label">Case study</span>`;
 
     const escAttr = (s) => String(s || '').replace(/"/g, '&quot;');
 
@@ -292,6 +292,7 @@
     modalBody.innerHTML = `
       <img class="modal-hero-img" src="${c.banner}" alt="${escAttr(c.title)}" />
       <div class="modal-content">
+        <span class="tag-chip tag-blue modal-when-chip">${c.company} · ${c.year}</span>
         <h2>${c.title}</h2>
         <p class="modal-subtitle">${c.subtitle}</p>
         ${metaHtml}
