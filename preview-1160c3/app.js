@@ -183,24 +183,45 @@
 
     const metaHtml = c.meta
       ? `<dl class="modal-meta">
-          ${c.meta.type ? `<div><dt>Project</dt><dd>${c.meta.type}</dd></div>` : ''}
           ${c.meta.client ? `<div><dt>Client</dt><dd>${c.meta.client}</dd></div>` : ''}
+          ${c.meta.type ? `<div><dt>Context</dt><dd>${c.meta.type}</dd></div>` : ''}
           ${c.meta.role ? `<div><dt>My Role</dt><dd>${c.meta.role}</dd></div>` : ''}
+          ${c.team ? `<div><dt>Team</dt><dd>${c.team.join(', ')}</dd></div>` : ''}
         </dl>`
       : '';
 
+    const accentCycle = ['c-purple', 'c-blue', 'c-green'];
+
     const sectionsHtml = c.sections
-      .map((sec) => {
+      .map((sec, sIdx) => {
         if (sec.divider) {
           return `<div class="modal-divider"><span>${sec.divider}</span></div>`;
         }
+        const accent = sec.accent || accentCycle[sIdx % accentCycle.length];
+        const headingHtml = sec.step
+          ? `<div class="modal-step-head">
+               <span class="modal-step-num ${accent}">${sec.step}</span>
+               <h3><span class="t-black">${sec.heading}</span>${sec.headingLight ? ` <span class="t-hair">${sec.headingLight}</span>` : ''}</h3>
+             </div>`
+          : sec.heading
+          ? `<h3>${sec.heading}</h3>`
+          : '';
         const lead = sec.lead ? `<p class="modal-lead">${sec.lead}</p>` : '';
+        const callout = sec.callout
+          ? `<div class="modal-callout modal-callout--${sec.callout.tone || 'gold'}">
+               ${sec.callout.label ? `<span class="modal-callout-label">${sec.callout.label}</span>` : ''}
+               <p>${sec.callout.text}</p>
+             </div>`
+          : '';
         const paras = (sec.paragraphs || []).map((p) => `<p>${p}</p>`).join('');
         const bullets = sec.bullets
           ? `<ul class="bullet-clean">${sec.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`
           : '';
+        const pills = sec.pills
+          ? `<div class="modal-pills">${sec.pills.map((pl) => `<span class="modal-pill-item">${pl}</span>`).join('')}</div>`
+          : '';
         const video = sec.vimeo
-          ? `<div class="video-embed" style="margin:1.1rem 0 1.35rem;border-radius:14px;overflow:hidden;border:1.5px solid var(--ink)">
+          ? `<div class="video-embed" style="margin:1.1rem 0 1.35rem;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 28px rgba(20,26,58,0.08)">
                <iframe src="${sec.vimeo}" title="${escAttr(c.title)} prototype video" allow="fullscreen; picture-in-picture" allowfullscreen decoding="async"></iframe>
              </div>`
           : '';
@@ -208,12 +229,13 @@
           ? `<div class="modal-splits">
               ${sec.splitBlocks
                 .map(
-                  (sb) => `
+                  (sb, bIdx) => `
                 <div class="modal-split">
                   <div class="modal-split-media">
                     <img src="${sb.image}" alt="${escAttr(sb.title)}" data-zoom="${sb.image}" data-caption="${escAttr(sb.title)}" decoding="async" />
                   </div>
                   <div class="modal-split-body">
+                    ${sb.kicker ? `<span class="modal-split-kicker ${bIdx % 2 === 0 ? 'c-purple' : 'c-green'}">${sb.kicker}</span>` : ''}
                     <h4>${sb.title}</h4>
                     <ul class="bullet-clean">${(sb.bullets || []).map((b) => `<li>${b}</li>`).join('')}</ul>
                   </div>
@@ -226,8 +248,8 @@
           ? `<div class="modal-cols">
               ${sec.columns
                 .map(
-                  (col) => `
-                <div class="modal-col-card">
+                  (col, colIdx) => `
+                <div class="modal-col-card modal-col-card--${col.tone || (colIdx % 2 === 0 ? 'purple' : 'green')}">
                   <h4>${col.title}</h4>
                   <ul class="bullet-clean">${(col.bullets || []).map((b) => `<li>${b}</li>`).join('')}</ul>
                 </div>`
@@ -239,9 +261,12 @@
           ? `<div class="modal-highlights">
               ${sec.highlights
                 .map(
-                  (hl) => `
+                  (hl, hIdx) => `
                 <div class="modal-hl">
-                  <h4>${hl.title}</h4>
+                  <div class="modal-hl-head">
+                    ${hl.badge ? `<span class="modal-hl-badge">${hl.badge}</span>` : `<span class="modal-hl-num">${String(hIdx + 1).padStart(2, '0')}</span>`}
+                    <h4>${hl.title}</h4>
+                  </div>
                   <p>${hl.text}</p>
                 </div>`
                 )
@@ -251,13 +276,13 @@
         const imgs = renderImages(sec.images, sec.imageLayout);
         const subs = (sec.subsections || []).map(renderSub).join('');
         const bodyOrder = sec.imagesFirst
-          ? `${lead}${imgs}${paras}${bullets}${splitBlocks}${columns}${highlights}${video}${subs}`
-          : `${lead}${paras}${bullets}${video}${imgs}${splitBlocks}${columns}${highlights}${subs}`;
-        return `<div class="modal-section">${sec.heading ? `<h3>${sec.heading}</h3>` : ''}${bodyOrder}</div>`;
+          ? `${lead}${imgs}${callout}${paras}${pills}${bullets}${splitBlocks}${columns}${highlights}${video}${subs}`
+          : `${lead}${paras}${pills}${callout}${bullets}${video}${imgs}${splitBlocks}${columns}${highlights}${subs}`;
+        return `<div class="modal-section">${headingHtml}${bodyOrder}</div>`;
       })
       .join('');
 
-    const teamHtml = c.team
+    const teamHtml = c.team && !c.meta
       ? `<div class="modal-team">
           <span class="label">The Team</span>
           <p>${c.team.join(' · ')}</p>

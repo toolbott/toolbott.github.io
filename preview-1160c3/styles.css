@@ -377,36 +377,56 @@ strong { font-weight: 600; }
 .nda-note { background: var(--purple-soft); border-radius: 12px; padding: 0.9rem 1.1rem; font-size: 0.92rem; color: #44316b; margin-bottom: 1.5rem; }
 .modal-section { margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .modal-section h3 { margin: 0 0 0.7rem; font-size: 1.3rem; font-weight: 800; }
-.modal-section p { margin: 0 0 0.9rem; color: var(--ink-soft); }
-.modal-figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
-.modal-figure { margin: 1rem 0; }
-.modal-figure img { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #fff; cursor: zoom-in; }
-.modal-figure--full { margin: 1.25rem 0; }
+.modal-section p { margin: 0 0 0.95rem; color: var(--ink-soft); max-width: 66ch; line-height: 1.7; }
+.modal-step-head { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 0.85rem; }
+.modal-step-num { font-size: clamp(1.3rem, 2.5vw, 1.75rem); font-weight: 900; font-style: italic; letter-spacing: -0.03em; line-height: 1; flex-shrink: 0; }
+.modal-step-head h3 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); line-height: 1.15; letter-spacing: -0.02em; }
+.modal-figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.15rem 0; }
+.modal-figure { margin: 1.15rem 0; }
+.modal-figure img { width: 100%; border-radius: 14px; border: 1px solid rgba(20, 26, 58, 0.09); background: #fff; cursor: zoom-in; box-shadow: 0 8px 24px rgba(20, 26, 58, 0.055); transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
+.modal-figure img:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(20, 26, 58, 0.1); }
+.modal-figure--full { margin: 1.35rem 0; }
 .modal-figure-grid--quad { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
-.modal-figure figcaption { padding-top: 0.45rem; font-size: 0.84rem; color: var(--ink-muted); }
-.modal-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem 1.5rem; margin: 0 0 1.75rem; padding: 1rem 1.25rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.modal-figure figcaption { padding-top: 0.5rem; font-size: 0.84rem; color: var(--ink-muted); }
+.modal-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 0.9rem 1.5rem; margin: 0 0 1.75rem; padding: 1.1rem 1.35rem; background: #fff; border: 1px solid rgba(20, 26, 58, 0.08); border-radius: 16px; box-shadow: 0 8px 24px rgba(20, 26, 58, 0.04); }
 .modal-meta dt { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple); }
-.modal-meta dd { margin: 0.2rem 0 0; font-size: 0.9rem; color: var(--ink); line-height: 1.45; }
-.modal-lead { font-size: 1.08rem; color: var(--ink) !important; font-weight: 400; line-height: 1.65; }
+.modal-meta dd { margin: 0.22rem 0 0; font-size: 0.9rem; color: var(--ink); line-height: 1.45; }
+.modal-lead { font-size: 1.12rem; color: var(--ink) !important; font-weight: 400; line-height: 1.65; max-width: 62ch; }
+.modal-callout { margin: 1.25rem 0 1.4rem; padding: 1.05rem 1.3rem; border-radius: 16px; border: 1px solid transparent; }
+.modal-callout--gold { background: var(--yellow-soft); border-color: rgba(240, 198, 72, 0.5); }
+.modal-callout--purple { background: var(--purple-soft); border-color: rgba(93, 70, 140, 0.18); }
+.modal-callout--green { background: var(--green-soft); border-color: rgba(56, 122, 114, 0.2); }
+.modal-callout-label { display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin-bottom: 0.3rem; }
+.modal-callout p { margin: 0 !important; color: var(--ink) !important; font-size: 0.98rem; font-weight: 500; line-height: 1.55; max-width: none; }
+.modal-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 1.25rem; }
+.modal-pill-item { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.42rem 0.85rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 0.84rem; font-weight: 600; color: var(--ink); }
+.modal-pill-item::before { content: "✦"; color: var(--purple); font-size: 0.72rem; }
 .modal-divider { display: flex; align-items: center; gap: 1rem; margin: 2.75rem 0 0.5rem; }
-.modal-divider::before, .modal-divider::after { content: ""; flex: 1; height: 1px; background: var(--rule); opacity: 0.25; }
-.modal-divider span { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--purple); }
-.modal-sub { margin-top: 1.6rem; }
-.modal-subhead { margin: 0 0 0.55rem; font-size: 1.04rem; font-weight: 700; color: var(--ink); }
+.modal-divider::before, .modal-divider::after { content: ""; flex: 1; height: 1px; background: var(--rule); opacity: 0.2; }
+.modal-divider span { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--purple); }
+.modal-sub { margin-top: 1.75rem; }
+.modal-subhead { margin: 0 0 0.5rem; font-size: 1.06rem; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
 .modal-splits { display: flex; flex-direction: column; gap: 1.25rem; margin: 1.25rem 0; }
-.modal-split { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 1.5rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.15rem 1.35rem; }
+.modal-split { display: grid; grid-template-columns: minmax(180px, 230px) 1fr; gap: 1.5rem; align-items: center; background: #fff; border: 1px solid rgba(20, 26, 58, 0.08); border-radius: 20px; padding: 1.25rem 1.45rem; box-shadow: 0 10px 28px rgba(20, 26, 58, 0.05); }
 .modal-split-media img { width: 100%; border-radius: 12px; cursor: zoom-in; }
-.modal-split-body h4 { margin: 0 0 0.55rem; font-size: 1.05rem; font-weight: 800; color: var(--ink); }
-.modal-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
-.modal-col-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.25rem; }
-.modal-col-card h4 { margin: 0 0 0.5rem; font-size: 0.96rem; font-weight: 800; color: var(--purple); }
-.modal-highlights { display: flex; flex-direction: column; gap: 0.85rem; margin: 1.25rem 0; }
-.modal-hl { background: #fff; border: 1px solid var(--line); border-left: 3.5px solid var(--purple); border-radius: 12px; padding: 0.9rem 1.15rem; }
-.modal-hl h4 { margin: 0 0 0.3rem; font-size: 0.98rem; font-weight: 800; color: var(--ink); }
-.modal-hl p { margin: 0 !important; font-size: 0.93rem; color: var(--ink-soft); }
+.modal-split-kicker { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.25rem; }
+.modal-split-body h4 { margin: 0 0 0.55rem; font-size: 1.12rem; font-weight: 800; color: var(--ink); }
+.modal-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.35rem 0; }
+.modal-col-card { border-radius: 18px; padding: 1.2rem 1.35rem; border: 1px solid transparent; }
+.modal-col-card--purple { background: var(--purple-soft); border-color: rgba(93, 70, 140, 0.14); }
+.modal-col-card--green { background: var(--green-soft); border-color: rgba(56, 122, 114, 0.16); }
+.modal-col-card--blue { background: var(--blue-soft); border-color: rgba(60, 93, 138, 0.16); }
+.modal-col-card h4 { margin: 0 0 0.55rem; font-size: 0.96rem; font-weight: 800; color: var(--ink); }
+.modal-highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.95rem; margin: 1.35rem 0; }
+.modal-hl { background: #fff; border: 1px solid rgba(20, 26, 58, 0.08); border-radius: 16px; padding: 1.05rem 1.2rem; box-shadow: 0 6px 20px rgba(20, 26, 58, 0.04); }
+.modal-hl-head { display: flex; align-items: baseline; gap: 0.55rem; margin-bottom: 0.35rem; }
+.modal-hl-num { font-size: 0.8rem; font-weight: 900; font-style: italic; color: var(--purple); }
+.modal-hl-badge { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 999px; background: var(--purple-soft); color: #44316b; }
+.modal-hl h4 { margin: 0; font-size: 1rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
+.modal-hl p { margin: 0 !important; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.55; max-width: none; }
 .modal-team { margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); text-align: center; }
-.modal-team p { margin: 0.35rem 0 0; font-size: 0.95rem; font-weight: 500; color: var(--ink-soft); }
-@media (max-width: 680px) { .modal-split { grid-template-columns: 1fr; } }
+.modal-team p { margin: 0.35rem 0 0; font-size: 0.95rem; font-weight: 500; color: var(--ink-soft); max-width: none; }
+@media (max-width: 680px) { .modal-split { grid-template-columns: 1fr; } .modal-highlights { grid-template-columns: 1fr; } }
 .modal-footer-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 .btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.7rem 1.25rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; border: 1px solid var(--rule); background: #fff; transition: all 0.2s var(--ease); }
 .btn:hover { transform: translateY(-2px); }
