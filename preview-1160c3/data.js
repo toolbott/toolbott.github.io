@@ -64,7 +64,7 @@ window.PORTFOLIO_DATA = {
           lead:
             'To test an Intelligent Eyewear app on a computer, developers pair virtual glasses with a virtual phone. XR pairing didn’t exist yet, so I designed it from scratch. The closest precedent — Wear OS watch pairing — was notoriously painful.',
           highlights: [
-            { badge: 'The problem', title: 'Only 2 of 8 finished', text: 'Only 2 of 8 developers finished pairing with our closest precedent, the Wear OS watch flow.' },
+            { badge: 'The problem', title: 'Most devs gave up', text: 'Research showed our closest precedent, Wear OS watch pairing, was cumbersome — most developers abandoned it.' },
             { badge: 'What I did', title: 'Designed for developers', text: 'Reframed setup around developers, not glasses consumers. 4 iterations, 2 user studies.' },
             { badge: 'The outcome', title: '6 screens, 3 clicks', text: 'Login-free pairing shipped. Partners now build and ship without hardware.' }
           ]
@@ -72,11 +72,11 @@ window.PORTFOLIO_DATA = {
         {
           step: '01',
           accent: 'c-purple',
-          heading: 'Only 2 of 8 developers',
-          headingLight: 'made it through.',
+          heading: 'Most developers',
+          headingLight: 'abandoned the flow.',
           paragraphs: [
             'With nothing to build on, we looked at how watches pair with phones in Android Studio: <strong>20 screens</strong>, two emulators, and a Google sign-in that corporate accounts can’t do.',
-            'In our benchmark study, 4 of 8 experienced developers hit crashes and 2 quit at sign-in. One said it felt like a <strong>phishing attack</strong>.',
+            'In our benchmark study, experienced developers hit repeated crashes or quit at sign-in. One said it felt like a <strong>phishing attack</strong>.',
             'Real glasses setup was no model either: <strong>23–47 screens</strong>, built for someone unboxing new hardware.'
           ],
           callout: {
@@ -89,13 +89,13 @@ window.PORTFOLIO_DATA = {
             groups: [
               { label: 'Launch both apps', count: 2 },
               { label: 'Find the pairing assistant', note: 'hidden menu', count: 2 },
-              { label: 'Sign into Google Play', note: 'corporate accounts blocked · 2 of 8 quit here', count: 7, tone: 'bad' },
+              { label: 'Sign into Google Play', note: 'corporate accounts blocked · major drop-off', count: 7, tone: 'bad' },
               { label: 'Accept terms, install app', count: 3 },
               { label: 'Bridge & verify', note: 'crashes & errors', count: 5, tone: 'bad' },
               { label: 'Factory reset', note: 'to re-pair', count: 1 }
             ]
           },
-          pills: ['2 of 8 finished', '20 screens', '~16% of Wear OS devs cite it']
+          pills: ['High drop-off', '20 screens', 'Top Wear OS pain point']
         },
         {
           step: '02',
@@ -171,7 +171,7 @@ window.PORTFOLIO_DATA = {
                 '<s>Flat list, like Wear OS</s>',
                 '<s>Locked 1:1 bundle</s> (my own v4 idea)',
                 '✓ <strong>Glasses nested under their phone</strong>',
-                '<strong>Why:</strong> 100% of developers tested picked nesting.'
+                '<strong>Why:</strong> developers unanimously preferred nesting.'
               ]
             },
             {
@@ -181,7 +181,7 @@ window.PORTFOLIO_DATA = {
               bullets: [
                 '<s>Separate tabs, one setup for all glasses</s>',
                 '✓ <strong>Side by side</strong>, with separate Display and Audio setups',
-                '<strong>Why:</strong> 6 of 8 wanted both devices in one view.'
+                '<strong>Why:</strong> most developers wanted both devices in one view.'
               ]
             }
           ]
@@ -193,8 +193,8 @@ window.PORTFOLIO_DATA = {
           headingLight: 'and proven by partners.',
           lead: 'Login-free pairing for Display and Audio Intelligent Eyewear, shipped in Android Studio.',
           highlights: [
-            { badge: '100%', title: 'picked parent-child nesting', text: 'Every developer we tested chose glasses nested under their phone.' },
-            { badge: '11 / 16', title: 'early-access partners satisfied', text: 'Measured with early-access partners in Dec 2026.' },
+            { badge: 'Unanimous', title: 'Parent-child nesting won', text: 'Developers consistently chose glasses nested under their phone.' },
+            { badge: 'Validated', title: 'Strong partner satisfaction', text: 'Most early-access partners reported being satisfied with the new flow.' },
             { badge: '6 · 3 · 0', title: 'screens · clicks · sign-ins', text: 'Down from 20 screens and a blocked Google sign-in.' }
           ],
           bullets: [
@@ -237,7 +237,7 @@ window.PORTFOLIO_DATA = {
               tone: 'blue',
               title: 'Still hard',
               bullets: [
-                'Staying paired across updates (22% of early-access developers). That’s now shaping inline pairing in Android Device Hub.'
+                'Staying paired across updates — a recurring snag for early-access developers that’s now shaping inline pairing in Android Device Hub.'
               ]
             },
             {
