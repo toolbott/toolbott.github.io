@@ -195,7 +195,7 @@ window.PORTFOLIO_DATA = {
           highlights: [
             { badge: 'Unanimous', title: 'Parent-child nesting won', text: 'Developers consistently chose glasses nested under their phone.' },
             { badge: 'Validated', title: 'Strong partner satisfaction', text: 'Most early-access partners reported being satisfied with the new flow.' },
-            { badge: '6 · 3 · 0', title: 'screens · clicks · sign-ins', text: 'Down from 20 screens and a blocked Google sign-in.' }
+            { badge: 'Shipped', title: '6 screens, 3 clicks, no sign-in', text: 'Down from 20 screens and a blocked Google sign-in.' }
           ],
           bullets: [
             '<strong>An audio-glasses partner</strong> built and verified their app on the emulator while their own hardware wouldn’t stay connected — then launched on the Play Store.',
