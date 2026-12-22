@@ -119,6 +119,9 @@ window.PORTFOLIO_DATA = {
             label: 'Partner developer · Wear OS developer survey',
             text: '“Setting up linking between a Wear OS emulator and an Android phone emulator currently requires a Google Play account… corporate accounts cannot be used on unmanaged devices or emulators.”'
           },
+          images: [
+            { src: 'assets/cases/pairing-flow/setup-audit.svg', caption: 'My audit of real glasses setup — every step pre-installed, automated or skipped. (Diagram recreated from my original working notes.)' }
+          ],
           subsections: [
             {
               paragraphs: ['This side-by-side comparison got product leadership behind a <strong>developer-first flow</strong>.']
@@ -138,6 +141,9 @@ window.PORTFOLIO_DATA = {
             { badge: 'v2', title: 'Automate terms, permissions, pairing', text: 'One checklist wizard instead of a dozen separate prompts.' },
             { badge: 'v3', title: 'Drop Google sign-in', text: 'The step where developers quit simply disappears.' },
             { badge: 'v4', title: 'Rethink how paired devices are grouped', text: 'So a paired phone + glasses read as one setup in the device list.' }
+          ],
+          images: [
+            { src: 'assets/cases/pairing-flow/early-wizard.svg', caption: 'Early wizard: everything pre-installed, one checklist. (Diagram recreated from my early sketches.)' }
           ],
           pills: ['“much more efficient”', '“crisp, step-by-step”', '“very quick and very like automatic”', '4 iterations', '2 user studies']
         },
@@ -193,7 +199,7 @@ window.PORTFOLIO_DATA = {
           ],
           bullets: [
             '<strong>An audio-glasses partner</strong> built and verified their app on the emulator while their own hardware wouldn’t stay connected — then launched on the Play Store.',
-            '<strong>A major automotive brand</strong> extended its phone app to display glasses using only the emulator, at a developer onboarding event.'
+            '<strong>A partner developer</strong> extended their phone app to display glasses using only the emulator, at the I/O 2026 developer onboarding event.'
           ],
           callout: {
             tone: 'gold',
