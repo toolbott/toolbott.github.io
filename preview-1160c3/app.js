@@ -90,10 +90,11 @@
 
   function renderCaseCards(filter) {
     if (!archiveGrid) return;
+    const archived = data.caseStudies.filter((c) => c.era !== 'now');
     const filtered =
       filter === 'All'
-        ? data.caseStudies
-        : data.caseStudies.filter((c) => c.category === filter);
+        ? archived
+        : archived.filter((c) => c.category === filter);
 
     archiveGrid.innerHTML = filtered
       .map(
@@ -275,9 +276,44 @@
           : '';
         const imgs = renderImages(sec.images, sec.imageLayout);
         const subs = (sec.subsections || []).map(renderSub).join('');
+        const table = sec.table
+          ? `<div class="modal-table-wrap"><table class="modal-table">
+               <thead><tr>${sec.table.head.map((h, i) => `<th${i === sec.table.head.length - 1 ? ' class="is-hl"' : ''}>${h}</th>`).join('')}</tr></thead>
+               <tbody>${sec.table.rows
+                 .map((r) => `<tr>${r.map((cell, i) => (i === 0 ? `<th scope="row">${cell}</th>` : `<td${i === r.length - 1 ? ' class="is-hl"' : ''}>${cell}</td>`)).join('')}</tr>`)
+                 .join('')}</tbody>
+             </table></div>`
+          : '';
+        const blocks = (n, tone) => Array.from({ length: n }, () => `<i class="sb-block sb-${tone || 'plain'}"></i>`).join('');
+        let stepBars = '';
+        if (sec.stepBars && sec.stepBars.groups) {
+          const total = sec.stepBars.groups.reduce((a, g) => a + g.count, 0);
+          stepBars = `<div class="stepbars">
+              <div class="stepbars-head"><span class="label">${sec.stepBars.title || ''}</span><span class="stepbars-total"><b>${total}</b> screens</span></div>
+              <div class="stepbars-groups">${sec.stepBars.groups
+                .map(
+                  (g) => `<div class="sb-group" style="flex:${g.count} 1 0">
+                    <div class="sb-row">${blocks(g.count, g.tone)}</div>
+                    <b>${g.label}</b>
+                    <span class="sb-meta${g.tone === 'bad' ? ' is-bad' : ''}">${g.count}${g.note ? ` · ${g.note}` : ''}</span>
+                  </div>`
+                )
+                .join('')}</div>
+            </div>`;
+        } else if (sec.stepBars && sec.stepBars.compare) {
+          stepBars = `<div class="stepbars stepbars--compare">${sec.stepBars.compare
+            .map(
+              (r) => `<div class="sb-cmp">
+                <span class="sb-cmp-label${r.tone === 'good' ? ' c-purple' : ''}">${r.label}</span>
+                <div class="sb-row">${blocks(r.count, r.tone)}</div>
+                <span class="sb-cmp-note${r.tone === 'good' ? ' c-purple' : ''}">${r.note || ''}</span>
+              </div>`
+            )
+            .join('')}</div>`;
+        }
         const bodyOrder = sec.imagesFirst
-          ? `${lead}${imgs}${callout}${paras}${pills}${bullets}${splitBlocks}${columns}${highlights}${video}${subs}`
-          : `${lead}${paras}${pills}${callout}${bullets}${video}${imgs}${splitBlocks}${columns}${highlights}${subs}`;
+          ? `${lead}${imgs}${callout}${paras}${table}${stepBars}${pills}${bullets}${splitBlocks}${columns}${highlights}${video}${subs}`
+          : `${lead}${paras}${table}${stepBars}${pills}${callout}${bullets}${video}${imgs}${splitBlocks}${columns}${highlights}${subs}`;
         return `<div class="modal-section">${headingHtml}${bodyOrder}</div>`;
       })
       .join('');
@@ -323,6 +359,11 @@
       if (card) openCaseModal(card.dataset.caseId);
     });
   }
+
+  document.addEventListener('click', (e) => {
+    const opener = e.target.closest('[data-open-case]');
+    if (opener) openCaseModal(opener.dataset.openCase);
+  });
 
   if (modalBody) {
     modalBody.addEventListener('click', (e) => {

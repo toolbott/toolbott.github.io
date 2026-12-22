@@ -39,6 +39,212 @@ window.PORTFOLIO_DATA = {
 
   caseStudies: [
     {
+      id: 'pairing-flow',
+      era: 'now',
+      title: 'Intelligent Eyewear Emulator Pairing',
+      subtitle: 'From 20 painful steps to one flow — pairing virtual glasses with a virtual phone in Android Studio',
+      company: 'Google',
+      category: 'Google',
+      year: '2025–2026',
+      banner: 'assets/cases/pairing-flow/banner.jpg',
+      summary:
+        'To test a glasses app on a computer, developers pair virtual glasses with a virtual phone. XR pairing didn’t exist yet, so I designed it from scratch.',
+      meta: {
+        client: 'Android Developer UX · Android Studio',
+        type: 'Display & Audio Intelligent Eyewear',
+        role: 'Lead interaction designer'
+      },
+      team: ['Product', 'Engineering', 'UX research'],
+      sections: [
+        {
+          step: '00',
+          accent: 'c-purple',
+          heading: 'The short version.',
+          headingLight: 'Problem, approach, outcome.',
+          lead:
+            'To test an Intelligent Eyewear app on a computer, developers pair virtual glasses with a virtual phone. XR pairing didn’t exist yet, so I designed it from scratch. The closest precedent — Wear OS watch pairing — was notoriously painful.',
+          highlights: [
+            { badge: 'The problem', title: 'Only 2 of 8 finished', text: 'Only 2 of 8 developers finished pairing with our closest precedent, the Wear OS watch flow.' },
+            { badge: 'What I did', title: 'Designed for developers', text: 'Reframed setup around developers, not glasses consumers. 4 iterations, 2 user studies.' },
+            { badge: 'The outcome', title: '6 screens, 3 clicks', text: 'Login-free pairing shipped. Partners now build and ship without hardware.' }
+          ]
+        },
+        {
+          step: '01',
+          accent: 'c-purple',
+          heading: 'Only 2 of 8 developers',
+          headingLight: 'made it through.',
+          paragraphs: [
+            'With nothing to build on, we looked at how watches pair with phones in Android Studio: <strong>20 screens</strong>, two emulators, and a Google sign-in that corporate accounts can’t do.',
+            'In our benchmark study, 4 of 8 experienced developers hit crashes and 2 quit at sign-in. One said it felt like a <strong>phishing attack</strong>.',
+            'Real glasses setup was no model either: <strong>23–47 screens</strong>, built for someone unboxing new hardware.'
+          ],
+          callout: {
+            tone: 'purple',
+            label: 'Experienced Android developer · Wear OS pairing benchmark (Aug 2025)',
+            text: '“If I were alone, I would have quit the process already.”'
+          },
+          stepBars: {
+            title: 'Pairing a Wear OS emulator today',
+            groups: [
+              { label: 'Launch both apps', count: 2 },
+              { label: 'Find the pairing assistant', note: 'hidden menu', count: 2 },
+              { label: 'Sign into Google Play', note: 'corporate accounts blocked · 2 of 8 quit here', count: 7, tone: 'bad' },
+              { label: 'Accept terms, install app', count: 3 },
+              { label: 'Bridge & verify', note: 'crashes & errors', count: 5, tone: 'bad' },
+              { label: 'Factory reset', note: 'to re-pair', count: 1 }
+            ]
+          },
+          pills: ['2 of 8 finished', '20 screens', '~16% of Wear OS devs cite it']
+        },
+        {
+          step: '02',
+          accent: 'c-blue',
+          heading: 'Developers aren’t',
+          headingLight: 'unboxing a new gadget.',
+          paragraphs: [
+            'The team assumed the emulator should copy real glasses setup. I pushed back: <strong>we don’t make developers sit through phone setup every time they open a phone emulator.</strong>',
+            'I audited the full real-world setup — Play Store login, companion app install, Google account, terms, Bluetooth pairing, confirmation codes, streaming and media permissions, assistant setup — and asked one question of every step: <em>can it be pre-installed, skipped or automated?</em>'
+          ],
+          table: {
+            head: ['', 'Glasses consumer', 'Developer'],
+            rows: [
+              ['Setup', 'Once', 'Many times a day'],
+              ['Google account', 'Signed in', 'Often blocked at work'],
+              ['Wants', 'A guided tour', 'To run their code']
+            ]
+          },
+          callout: {
+            tone: 'green',
+            label: 'Partner developer · Wear OS developer survey',
+            text: '“Setting up linking between a Wear OS emulator and an Android phone emulator currently requires a Google Play account… corporate accounts cannot be used on unmanaged devices or emulators.”'
+          },
+          subsections: [
+            {
+              paragraphs: ['This side-by-side comparison got product leadership behind a <strong>developer-first flow</strong>.']
+            }
+          ]
+        },
+        {
+          step: '03',
+          accent: 'c-green',
+          heading: 'I cut every step I could,',
+          headingLight: 'then tested it.',
+          paragraphs: [
+            'Each iteration removed a whole category of friction. Then the same developers who had just struggled with Wear OS tried my prototype.'
+          ],
+          highlights: [
+            { badge: 'v1', title: 'Pre-install the companion app', text: 'Everything the phone needs is already there — no store, no download.' },
+            { badge: 'v2', title: 'Automate terms, permissions, pairing', text: 'One checklist wizard instead of a dozen separate prompts.' },
+            { badge: 'v3', title: 'Drop Google sign-in', text: 'The step where developers quit simply disappears.' },
+            { badge: 'v4', title: 'Rethink how paired devices are grouped', text: 'So a paired phone + glasses read as one setup in the device list.' }
+          ],
+          pills: ['“much more efficient”', '“crisp, step-by-step”', '“very quick and very like automatic”', '4 iterations', '2 user studies']
+        },
+        {
+          step: '04',
+          accent: 'c-purple',
+          heading: 'Three calls',
+          headingLight: 'that shaped the flow.',
+          splitBlocks: [
+            {
+              kicker: '1 · Setup',
+              title: 'How much of real setup should the emulator copy?',
+              image: 'assets/cases/pairing-flow/step5-allow-permissions.webp',
+              bullets: [
+                '<s>Copy real glasses setup</s> (23–47 screens)',
+                '✓ <strong>Pre-installed & login-free</strong> — one flow',
+                '<strong>Why:</strong> sign-in was where developers quit.'
+              ]
+            },
+            {
+              kicker: '2 · Grouping — research changed my mind',
+              title: 'How should paired devices show up in the device list?',
+              image: 'assets/cases/pairing-flow/device-manager-nested.webp',
+              bullets: [
+                '<s>Flat list, like Wear OS</s>',
+                '<s>Locked 1:1 bundle</s> (my own v4 idea)',
+                '✓ <strong>Glasses nested under their phone</strong>',
+                '<strong>Why:</strong> 100% of developers tested picked nesting.'
+              ]
+            },
+            {
+              kicker: '3 · Launch',
+              title: 'How should paired devices open?',
+              image: 'assets/cases/pairing-flow/shipped-side-by-side.webp',
+              bullets: [
+                '<s>Separate tabs, one setup for all glasses</s>',
+                '✓ <strong>Side by side</strong>, with separate Display and Audio setups',
+                '<strong>Why:</strong> 6 of 8 wanted both devices in one view.'
+              ]
+            }
+          ]
+        },
+        {
+          step: '05',
+          accent: 'c-blue',
+          heading: 'Shipped,',
+          headingLight: 'and proven by partners.',
+          lead: 'Login-free pairing for Display and Audio Intelligent Eyewear, shipped in Android Studio.',
+          highlights: [
+            { badge: '100%', title: 'picked parent-child nesting', text: 'Every developer we tested chose glasses nested under their phone.' },
+            { badge: '11 / 16', title: 'early-access partners satisfied', text: 'Measured with early-access partners in Dec 2026.' },
+            { badge: '6 · 3 · 0', title: 'screens · clicks · sign-ins', text: 'Down from 20 screens and a blocked Google sign-in.' }
+          ],
+          bullets: [
+            '<strong>An audio-glasses partner</strong> built and verified their app on the emulator while their own hardware wouldn’t stay connected — then launched on the Play Store.',
+            '<strong>A major automotive brand</strong> extended its phone app to display glasses using only the emulator, at a developer onboarding event.'
+          ],
+          callout: {
+            tone: 'gold',
+            label: 'Same developer, same study · Aug 2025',
+            text: 'Wear OS flow: “If I were alone, I would have quit the process already.”<br>My prototype: <strong>“Much more convenient than the last time, that was a huge process.”</strong>'
+          }
+        },
+        {
+          step: '06',
+          accent: 'c-green',
+          heading: 'The shipped flow.',
+          headingLight: '6 screens · 3 clicks · no sign-in.',
+          stepBars: {
+            compare: [
+              { label: 'Wear OS flow', count: 20, tone: 'muted', note: '20 screens' },
+              { label: 'Shipped', count: 6, tone: 'good', note: '6 screens' }
+            ]
+          },
+          images: [
+            { src: 'assets/cases/pairing-flow/step1-pick-phone.webp', caption: '1 · Pick a phone — one click' },
+            { src: 'assets/cases/pairing-flow/step2-devices-start.webp', caption: '2 · Both devices start — automatic' },
+            { src: 'assets/cases/pairing-flow/step3-pairing.webp', caption: '3 · Pairing connects — automatic' },
+            { src: 'assets/cases/pairing-flow/step4-companion-app.webp', caption: '4 · Companion app opens — automatic' },
+            { src: 'assets/cases/pairing-flow/step5-allow-permissions.webp', caption: '5 · Allow on the phone — one click' },
+            { src: 'assets/cases/pairing-flow/step6-paired.webp', caption: '6 · Paired — one click' }
+          ]
+        },
+        {
+          step: '07',
+          accent: 'c-purple',
+          heading: 'Still hard,',
+          headingLight: 'and what I learned.',
+          columns: [
+            {
+              tone: 'blue',
+              title: 'Still hard',
+              bullets: [
+                'Staying paired across updates (22% of early-access developers). That’s now shaping inline pairing in Android Device Hub.'
+              ]
+            },
+            {
+              tone: 'green',
+              title: 'What I learned',
+              bullets: ['Test your own ideas honestly. My bundle lost — and the product is better for it.']
+            }
+          ],
+          pills: ['✓ Shipped', 'Shaped Device Hub']
+        }
+      ]
+    },
+    {
       id: 'google-enterprise',
       title: 'Google Cloud — Internal Infrastructure Tools',
       subtitle: 'Resource management & deep infrastructure on the Unified Fulfillment & Optimization (UFO) team',
