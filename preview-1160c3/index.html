@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <header class="site-header">
@@ -279,17 +279,25 @@
       <div class="container">
         <span class="label c-green">The journey so far</span>
         <h2 class="section-title reveal"><span class="t-black">From flipbooks</span> <span class="t-hair">to flows.</span></h2>
-        <div class="tl-wrap reveal">
-          <ol class="tl">
-            <li><span class="tl-year">2010</span><b>BFA, Fine Arts</b><span>BNU</span></li>
-            <li><span class="tl-year">2013</span><b>Classical 2D animation</b><span>Vancouver Film School</span></li>
-            <li><span class="tl-year">2013–15</span><b>2D &amp; Flash animator</b><span>TV &amp; kids’ apps</span></li>
-            <li><span class="tl-year">2016</span><b>UX Design Immersive</b><span>General Assembly</span></li>
-            <li><span class="tl-year">2016–17</span><b>UX design specialist</b><span>SAP Innovation Center</span></li>
-            <li><span class="tl-year">2017–19</span><b>UX designer</b><span>WhiteHat Security</span></li>
-            <li><span class="tl-year">2019–23</span><b>UX designer, Cloud infrastructure</b><span>Google Cloud · UFO</span></li>
-            <li class="tl-now"><span class="tl-year">2023–now</span><b>Lead UX, Android XR DevEx</b><span>Google</span></li>
-          </ol>
+        <div class="tl-stage reveal" id="timelineStage">
+          <button type="button" class="tl-edge tl-edge--left" aria-label="Scroll earlier in timeline">
+            <svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M8.5 1.5 2 7l6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="tl-wrap" id="timelineWrap">
+            <ol class="tl">
+              <li><span class="tl-year">2010</span><b>BFA, Fine Arts</b><span>BNU</span></li>
+              <li><span class="tl-year">2013</span><b>Classical 2D animation</b><span>Vancouver Film School</span></li>
+              <li><span class="tl-year">2013–15</span><b>2D &amp; Flash animator</b><span>TV &amp; kids’ apps</span></li>
+              <li><span class="tl-year">2016</span><b>UX Design Immersive</b><span>General Assembly</span></li>
+              <li><span class="tl-year">2016–17</span><b>UX design specialist</b><span>SAP Innovation Center</span></li>
+              <li><span class="tl-year">2017–19</span><b>UX designer</b><span>WhiteHat Security</span></li>
+              <li><span class="tl-year">2019–23</span><b>UX designer, Cloud infrastructure</b><span>Google Cloud · UFO</span></li>
+              <li class="tl-now"><span class="tl-year">2023–now</span><b>Lead UX, Android XR DevEx</b><span>Google</span></li>
+            </ol>
+          </div>
+          <button type="button" class="tl-edge tl-edge--right" aria-label="Scroll later in timeline">
+            <svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M3.5 1.5 10 7l-6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
         </div>
         <p class="scribble-inline tl-hint">← drag along the line →</p>
       </div>
@@ -480,7 +488,7 @@
     <p class="lightbox-caption" id="lightboxCaption"></p>
   </div>
 
-  <script src="data.js?v=17"></script>
-  <script src="app.js?v=17"></script>
+  <script src="data.js?v=18"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

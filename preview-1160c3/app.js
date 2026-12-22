@@ -544,4 +544,53 @@
       allMakes.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     });
   }
+
+  // Horizontal timeline: start scrolled to most recent (right), show edge arrows whenever content extends off-screen
+  const tlStage = document.getElementById('timelineStage');
+  const tlWrap = document.getElementById('timelineWrap');
+  if (tlStage && tlWrap) {
+    const leftArrow = tlStage.querySelector('.tl-edge--left');
+    const rightArrow = tlStage.querySelector('.tl-edge--right');
+    let userScrolledTl = false;
+
+    const updateTlArrows = () => {
+      const maxScroll = tlWrap.scrollWidth - tlWrap.clientWidth;
+      const hasOverflow = maxScroll > 4;
+      if (leftArrow) leftArrow.classList.toggle('is-visible', hasOverflow && tlWrap.scrollLeft > 4);
+      if (rightArrow) rightArrow.classList.toggle('is-visible', hasOverflow && tlWrap.scrollLeft < maxScroll - 4);
+    };
+
+    const scrollToLatest = () => {
+      tlWrap.scrollLeft = tlWrap.scrollWidth;
+      updateTlArrows();
+    };
+
+    scrollToLatest();
+    window.requestAnimationFrame(scrollToLatest);
+    window.addEventListener('load', () => { if (!userScrolledTl) scrollToLatest(); });
+    window.addEventListener('resize', () => {
+      if (!userScrolledTl) scrollToLatest();
+      else updateTlArrows();
+    });
+
+    tlWrap.addEventListener('scroll', () => {
+      window.requestAnimationFrame(updateTlArrows);
+    }, { passive: true });
+    ['pointerdown', 'touchstart', 'wheel'].forEach((evt) => {
+      tlWrap.addEventListener(evt, () => { userScrolledTl = true; }, { passive: true, once: true });
+    });
+
+    if (leftArrow) {
+      leftArrow.addEventListener('click', () => {
+        userScrolledTl = true;
+        tlWrap.scrollBy({ left: -240, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    }
+    if (rightArrow) {
+      rightArrow.addEventListener('click', () => {
+        userScrolledTl = true;
+        tlWrap.scrollBy({ left: 240, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    }
+  }
 })();
