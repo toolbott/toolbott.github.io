@@ -579,7 +579,7 @@ strong { font-weight: 600; }
 .tl-stage { position: relative; margin-top: 2.5rem; }
 .tl-wrap { overflow-x: auto; padding: 0 2px 1rem; scrollbar-width: thin; }
 .tl { list-style: none; margin: 0; padding: 0; display: flex; min-width: max-content; position: relative; }
-.tl::before { content: ""; position: absolute; left: 0; right: 0; top: calc(1.8rem + 6px); height: 2px; background: var(--ink); }
+.tl::before { content: ""; position: absolute; left: 7px; right: 173px; top: calc(1.8rem + 6px); height: 2px; background: var(--ink); }
 .tl li { width: 180px; padding-right: 1.25rem; display: flex; flex-direction: column; position: relative; }
 .tl-year { font-weight: 800; font-size: 0.85rem; color: var(--blue); height: 1.8rem; }
 .tl li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); margin: 0 0 0.9rem; position: relative; z-index: 1; }

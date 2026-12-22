@@ -649,8 +649,8 @@
     const updateTlArrows = () => {
       const maxScroll = tlWrap.scrollWidth - tlWrap.clientWidth;
       const hasOverflow = maxScroll > 4;
-      if (leftArrow) leftArrow.classList.toggle('is-visible', hasOverflow && tlWrap.scrollLeft > 4);
-      if (rightArrow) rightArrow.classList.toggle('is-visible', hasOverflow && tlWrap.scrollLeft < maxScroll - 4);
+      if (leftArrow) leftArrow.classList.toggle('is-visible', hasOverflow && tlWrap.scrollLeft > 10);
+      if (rightArrow) rightArrow.classList.toggle('is-visible', hasOverflow && tlWrap.scrollLeft < maxScroll - 170);
     };
 
     const scrollToLatest = () => {
