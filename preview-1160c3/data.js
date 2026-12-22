@@ -218,6 +218,7 @@ window.PORTFOLIO_DATA = {
               { label: 'Shipped', count: 6, tone: 'good', note: '6 screens' }
             ]
           },
+          imageLayout: 'carousel',
           images: [
             { src: 'assets/cases/pairing-flow/step1-pick-phone.webp', caption: '1 · Pick a phone — one click' },
             { src: 'assets/cases/pairing-flow/step2-devices-start.webp', caption: '2 · Both devices start — automatic' },

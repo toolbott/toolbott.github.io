@@ -133,9 +133,16 @@
   const modalBody = document.getElementById('modalBody');
   const modalClose = document.getElementById('modalClose');
 
+  let modalCleanups = [];
+  function clearModalCleanups() {
+    modalCleanups.forEach((fn) => fn());
+    modalCleanups = [];
+  }
+
   function openCaseModal(caseId) {
     const idx = data.caseStudies.findIndex((c) => c.id === caseId);
     if (idx === -1 || !modalBackdrop) return;
+    clearModalCleanups();
     const c = data.caseStudies[idx];
     const nextCase = data.caseStudies[(idx + 1) % data.caseStudies.length];
     const prevCase = data.caseStudies[(idx - 1 + data.caseStudies.length) % data.caseStudies.length];
@@ -146,6 +153,38 @@
 
     const renderImages = (images, layout) => {
       if (!images || !images.length) return '';
+      if (layout === 'carousel' && images.length > 1) {
+        return `
+          <div class="modal-carousel" data-carousel>
+            <div class="mc-stage">
+              <button type="button" class="mc-arrow mc-arrow--prev" data-mc-dir="-1" aria-label="Previous screen">
+                <svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M8.5 1.5 2.5 7l6 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="mc-viewport">
+                ${images
+                  .map(
+                    (im, idx) => `
+                  <img class="mc-slide${idx === 0 ? ' is-active' : ''}" src="${im.src}" alt="${escAttr(im.caption)}" data-zoom="${im.src}" data-caption="${escAttr(im.caption)}" data-mc-caption="${escAttr(im.caption)}" decoding="async" />`
+                  )
+                  .join('')}
+              </div>
+              <button type="button" class="mc-arrow mc-arrow--next" data-mc-dir="1" aria-label="Next screen">
+                <svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M3.5 1.5 9.5 7l-6 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <div class="mc-footer">
+              <p class="mc-caption" data-mc-label>${images[0].caption || ''}</p>
+              <div class="mc-dots" role="tablist" aria-label="Screens">
+                ${images
+                  .map(
+                    (im, idx) =>
+                      `<button type="button" class="mc-dot${idx === 0 ? ' is-active' : ''}" data-mc-goto="${idx}" aria-label="Screen ${idx + 1}: ${escAttr(im.caption)}"></button>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>`;
+      }
       if (images.length === 1 || layout === 'full') {
         return images
           .map(
@@ -345,10 +384,64 @@
     modalBackdrop.classList.add('open');
     modalBackdrop.scrollTop = 0;
     document.body.style.overflow = 'hidden';
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    modalBody.querySelectorAll('[data-carousel]').forEach((car) => {
+      const slides = Array.from(car.querySelectorAll('.mc-slide'));
+      const dots = Array.from(car.querySelectorAll('.mc-dot'));
+      const label = car.querySelector('[data-mc-label]');
+      if (slides.length < 2) return;
+      let cur = 0;
+      let timer = null;
+      let paused = false;
+
+      const show = (nextIdx) => {
+        cur = (nextIdx + slides.length) % slides.length;
+        slides.forEach((el, k) => el.classList.toggle('is-active', k === cur));
+        dots.forEach((el, k) => el.classList.toggle('is-active', k === cur));
+        if (label) label.textContent = slides[cur].dataset.mcCaption || '';
+      };
+
+      const stop = () => {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      };
+
+      const start = () => {
+        stop();
+        if (reduceMotion || paused) return;
+        timer = setInterval(() => show(cur + 1), 2500);
+      };
+
+      car.querySelectorAll('[data-mc-dir]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          show(cur + Number(btn.dataset.mcDir));
+          start();
+        });
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          show(Number(dot.dataset.mcGoto));
+          start();
+        });
+      });
+
+      car.addEventListener('mouseenter', () => { paused = true; stop(); });
+      car.addEventListener('mouseleave', () => { paused = false; start(); });
+
+      start();
+      modalCleanups.push(stop);
+    });
   }
 
   function closeCaseModal() {
     if (!modalBackdrop) return;
+    clearModalCleanups();
     modalBackdrop.classList.remove('open');
     document.body.style.overflow = '';
   }

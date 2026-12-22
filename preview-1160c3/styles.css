@@ -1108,3 +1108,62 @@ html { scroll-padding-top: 84px; }
   .sb-cmp { grid-template-columns: 5.5rem 1fr; }
   .sb-cmp-note { display: none; }
 }
+
+/* ---------- Modal: auto-advancing image carousel ---------- */
+.modal-carousel { margin: 1.25rem 0 1.35rem; }
+.mc-stage { position: relative; display: flex; align-items: center; justify-content: center; }
+.mc-viewport {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(20, 26, 58, 0.06);
+}
+.mc-slide {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  cursor: zoom-in;
+}
+.mc-slide:first-child { position: relative; height: auto; }
+.mc-slide.is-active { opacity: 1; pointer-events: auto; z-index: 1; }
+.mc-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(20, 26, 58, 0.08);
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.mc-arrow--prev { left: 10px; }
+.mc-arrow--next { right: 10px; }
+.mc-arrow:hover { background: #fff; border-color: var(--purple); color: var(--purple); transform: translateY(-50%) scale(1.06); }
+.mc-footer { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; margin-top: 0.75rem; }
+.mc-caption { margin: 0 !important; font-size: 0.92rem; font-weight: 600; color: var(--ink); text-align: center; min-height: 1.4em; }
+.mc-dots { display: inline-flex; align-items: center; gap: 0.4rem; }
+.mc-dot { width: 7px; height: 7px; border-radius: 999px; border: 0; padding: 0; background: #cfd5e3; cursor: pointer; transition: width 0.25s ease, background 0.25s ease; }
+.mc-dot.is-active { width: 22px; background: var(--purple); }
+@media (max-width: 560px) {
+  .mc-arrow { width: 28px; height: 28px; }
+  .mc-arrow--prev { left: 6px; }
+  .mc-arrow--next { right: 6px; }
+}
